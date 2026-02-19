@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sunnie</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+</head>
+
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <button class="new-chat-btn" id="newChatBtn">
+            <i class="fas fa-plus"></i>
+            <span>New Chat</span>
+        </button>
+
+        <div class="chat-history" id="chatHistory">
+            <!-- Conversations will appear here -->
+        </div>
+
+        <div class="sidebar-footer">
+            <button class="sidebar-action" id="clearChatsBtn">
+                <i class="fas fa-trash-alt"></i>
+                <span>Clear Conversations</span>
+            </button>
+            <button class="sidebar-action" id="settingsBtn">
+                <i class="fas fa-cog"></i>
+                <span>Settings</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <header class="main-header">
+            <div class="model-selection">
+                <span>Sunnie</span>
+                <i class="fas fa-chevron-down" style="font-size: 0.7rem;"></i>
+            </div>
+        </header>
+
+        <div class="chat-container">
+            <div class="chatbox" id="chatbox">
+                <!-- Messages will appear here -->
+                <div class="welcome-screen">
+                    <h1 class="welcome-title">Hi, I'm Sunnie!</h1>
+                    <p class="welcome-subtitle">Your personal mental health ally.</p>
+                </div>
+            </div>
+
+            <div class="input-container">
+                <div class="input-wrapper">
+                    <button class="input-btn" id="attachFileBtn" title="Attach file">
+                        <i class="fas fa-paperclip"></i>
+                    </button>
+
+                    <textarea id="chatInput" class="chat-input" placeholder="Talk to Sunnie..." rows="1"></textarea>
+
+                    <button class="input-btn" id="micBtn" title="Voice input">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+
+                    <button class="send-btn-main" id="sendButton">
+                        <i class="fas fa-arrow-up"></i>
+                    </button>
+                </div>
+
+                <input type="file" id="fileInput" style="display: none;" multiple>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modals & Overlay -->
+    <div class="modal" id="settingsModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h2 style="font-size: 1.5rem; font-weight: 600;">Settings</h2>
+                <button class="close-modal"
+                    style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="theme-toggle-container">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-moon"></i>
+                    <span style="font-weight: 500;">Dark Mode</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary);">Manage your interface
+                preferences and chat history.</p>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+</body>
+
+</html>

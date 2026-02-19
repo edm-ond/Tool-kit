@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy & Policies - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .policy-container {
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 32px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .policy-section {
+            margin-bottom: 40px;
+            scroll-margin-top: 100px;
+        }
+
+        .policy-section h2 {
+            color: var(--periwinkle);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-section p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            color: var(--slate);
+        }
+
+        .policy-section ul {
+            margin-bottom: 15px;
+            padding-left: 20px;
+        }
+
+        .policy-section li {
+            margin-bottom: 10px;
+            line-height: 1.5;
+            color: var(--slate);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--periwinkle);
+            transform: translateX(-5px);
+        }
+
+        .policy-divider {
+            border: none;
+            border-top: 1px solid var(--cool-gray);
+            margin: 30px 0;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <main class="main-content policies-main">
+            <a href="settings.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Settings</a>
+
+            <div class="policy-container">
+                <h1>Mindcare Legal Information</h1>
+                <p class="subtext">Last Updated: February 15, 2026</p>
+
+                <hr class="policy-divider">
+
+                <!-- Privacy Policy Section -->
+                <section id="privacy" class="policy-section">
+                    <h2><i class="fa-solid fa-user-shield"></i> Privacy Policy</h2>
+                    <p>At Mindcare, your privacy is our top priority. We believe that your mental health data belongs to
+                        you and you alone.</p>
+
+                    <h3>1. Data Storage</h3>
+                    <p>Mindcare uses <strong>Local Storage</strong> technology. This means all your mood check-ins,
+                        journal entries, and personal reflections are stored directly on your browser/device. We do not
+                        upload your sensitive personal data to any external servers.</p>
+
+                    <h3>2. What We Collect</h3>
+                    <p>We do not collect or transmit any personally identifiable information (PII). Any settings
+                        preferred (like language or AI persona) are also stored locally.</p>
+
+                    <h3>3. Your Rights</h3>
+                    <ul>
+                        <li><strong>Right to Erase</strong>: You can clear your data at any time by clearing your
+                            browser cache or using the "Reset History" feature in the Mood History page.</li>
+                        <li><strong>Data Portability</strong>: You can view your full history and take screenshots or
+                            print the page for your own records.</li>
+                    </ul>
+                </section>
+
+                <hr class="policy-divider">
+
+                <!-- Terms of Service Section -->
+                <section id="terms" class="policy-section">
+                    <h2><i class="fa-solid fa-file-contract"></i> Terms of Service</h2>
+                    <p>By using Mindcare, you agree to the following terms and conditions.</p>
+
+                    <h3>1. Use of the Platform</h3>
+                    <p>Mindcare is intended as a wellbeing support tool for university students. It is designed to help
+                        you track your mood and access resources for self-improvement.</p>
+
+                    <h3>2. Not a Medical Device</h3>
+                    <p><strong>IMPORTANT:</strong> Mindcare is NOT a substitute for professional clinical help,
+                        diagnosis, or treatment. It is not an emergency service. If you are in immediate danger, please
+                        use the Emergency tab to contact professional help.</p>
+
+                    <h3>3. Anonymous Participation</h3>
+                    <p>The community features are provided for peer-to-peer support. Users are expected to maintain a
+                        respectful and supportive environment. Any misuse or harassment is strictly prohibited.</p>
+
+                    <h3>4. Limitation of Liability</h3>
+                    <p>Mindcare is provided "as is" without any warranties. We are not responsible for any decisions
+                        made based on the AI assistant's suggestions or resource articles.</p>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+</body>
+</body>
+
+</html>

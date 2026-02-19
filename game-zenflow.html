@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Flow - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        body,
+        html {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            background: #fff;
+        }
+
+        canvas {
+            display: block;
+            touch-action: none;
+        }
+
+        .ui-overlay {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .back-link {
+            pointer-events: auto;
+            color: var(--periwinkle);
+            text-decoration: none;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 15px;
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .instructions {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            padding: 10px 20px;
+            border-radius: 50px;
+            color: var(--slate);
+            font-size: 0.9rem;
+            box-shadow: var(--soft-shadow);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="ui-overlay">
+        <a href="index.html" class="home-btn" title="Back to Home"
+            style="pointer-events: auto; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: var(--periwinkle); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10; margin-bottom: 20px;">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <a href="games.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Games Hub</a>
+    </div>
+
+    <div class="instructions">Move your mouse or touch the screen to create flow.</div>
+
+    <canvas id="canvas"></canvas>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let hue = 250; // Periwinkle-ish
+
+        window.addEventListener('resize', resize);
+        function resize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resize();
+
+        const mouse = {
+            x: undefined,
+            y: undefined,
+        };
+
+        canvas.addEventListener('mousemove', (e) => {
+            mouse.x = e.x;
+            mouse.y = e.y;
+            for (let i = 0; i < 5; i++) {
+                particles.push(new Particle());
+            }
+        });
+
+        canvas.addEventListener('touchmove', (e) => {
+            mouse.x = e.touches[0].clientX;
+            mouse.y = e.touches[0].clientY;
+            for (let i = 0; i < 3; i++) {
+                particles.push(new Particle());
+            }
+        });
+
+        class Particle {
+            constructor() {
+                this.x = mouse.x;
+                this.y = mouse.y;
+                this.size = Math.random() * 10 + 2;
+                this.speedX = Math.random() * 3 - 1.5;
+                this.speedY = Math.random() * 3 - 1.5;
+                this.color = `hsla(${hue}, 70%, 75%, 0.8)`;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.size > 0.2) this.size -= 0.1;
+            }
+            draw() {
+                ctx.fillStyle = this.color;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function handleParticles() {
+            for (let i = 0; i < particles.length; i++) {
+                particles[i].update();
+                particles[i].draw();
+                if (particles[i].size <= 0.2) {
+                    particles.splice(i, 1);
+                    i--;
+                }
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            handleParticles();
+            hue += 0.5;
+            requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Comfort Zone Challenges - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --cz-grad: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            --cz-lavender-grad: linear-gradient(135deg, #8F84D8 0%, #B8B9E6 100%);
+            /* Synced with main theme */
+            --cz-card-bg: #FFFFFF;
+            --periwinkle: #8F84D8;
+            --lavender: #B8B9E6;
+            --slate: #6B6F8D;
+            --bg-blue: #EAF0FB;
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(143, 132, 216, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(169, 193, 232, 0.05) 0px, transparent 50%);
+        }
+
+        .cz-container {
+            min-height: calc(100vh - 220px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            /* Center everything */
+            padding-bottom: 100px;
+        }
+
+        /* Initial View */
+        .cz-initial-view {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+        }
+
+        .cz-rocket-container {
+            width: 200px;
+            height: 200px;
+            margin-bottom: 30px;
+            position: relative;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(143, 132, 216, 0.1);
+        }
+
+        .cz-rocket {
+            font-size: 80px;
+            color: var(--periwinkle);
+            animation: rocketFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes rocketFloat {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(-10deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(5deg);
+            }
+        }
+
+        .cz-new-challenge-btn {
+            background: var(--cz-lavender-grad);
+            color: white;
+            border: none;
+            padding: 20px 45px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 10px 25px rgba(143, 132, 216, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cz-new-challenge-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(143, 132, 216, 0.4);
+        }
+
+        /* Challenges View */
+        .cz-challenges-view {
+            display: none;
+            flex-direction: column;
+            width: 100%;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .cz-challenges-view.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .cz-categories {
+            display: flex;
+            justify-content: center;
+            /* Center the top cards */
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 20px 0 30px 0;
+            width: 100%;
+            max-width: 900px;
+            padding: 0 20px;
+        }
+
+        .cz-category-tab {
+            background: white;
+            padding: 12px 20px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid rgba(143, 132, 216, 0.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.03);
+            min-width: 140px;
+        }
+
+        .cz-category-tab:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(143, 132, 216, 0.1);
+            background: var(--bg-blue);
+        }
+
+        .cz-category-tab.active {
+            background: white;
+            border-color: var(--periwinkle);
+            box-shadow: 0 10px 25px rgba(143, 132, 216, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .cz-category-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            background: var(--bg-blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            color: var(--periwinkle);
+            transition: all 0.3s;
+        }
+
+        .cz-category-tab.active .cz-category-icon {
+            background: var(--periwinkle);
+            color: white;
+        }
+
+        .cz-category-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--slate);
+        }
+
+        /* Carousel Container */
+        .cz-carousel-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px 0;
+            min-height: 480px;
+            position: relative;
+        }
+
+        .cz-carousel-container {
+            display: flex;
+            gap: 25px;
+            overflow-x: auto;
+            padding: 20px 40px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .cz-carousel-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        /* Improved Card Design */
+        .cz-card {
+            min-width: 320px;
+            max-width: 320px;
+            height: 400px;
+            background: white;
+            border-radius: 32px;
+            padding: 40px 30px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            text-align: center;
+            scroll-snap-align: center;
+            box-shadow: 0 10px 30px rgba(143, 132, 216, 0.1);
+            border: 1px solid rgba(143, 132, 216, 0.1);
+            transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .cz-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: var(--cz-lavender-grad);
+        }
+
+        .cz-card-text {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--slate);
+            line-height: 1.5;
+            margin: auto 0;
+        }
+
+        .cz-accept-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 18px;
+            border-radius: 20px;
+            background: #F8FAFC;
+            color: #94A3B8;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            border: 2px solid #F1F5F9;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .cz-accept-btn:hover {
+            background: #F1F5F9;
+            border-color: #E2E8F0;
+            color: var(--periwinkle);
+        }
+
+        .cz-accept-btn.active {
+            background: #10B981;
+            color: white;
+            border-color: #10B981;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        .cz-footer {
+            margin-top: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .cz-generate-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            color: var(--periwinkle);
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(143, 132, 216, 0.15);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .cz-generate-btn:hover {
+            transform: rotate(180deg) scale(1.1);
+            background: var(--periwinkle);
+            color: white;
+        }
+
+        .cz-generate-label {
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--periwinkle);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Prevent Glitching during animations */
+        .cz-card.shuffling {
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .cz-carousel-container {
+                padding: 20px;
+                gap: 15px;
+            }
+
+            .cz-card {
+                min-width: 280px;
+                height: 360px;
+            }
+        }
+
+        /* Additional Header & Layout Fixes */
+        .cz-custom-header {
+            background: var(--cz-lavender-grad);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 40px 20px;
+            min-height: 180px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .cz-custom-header h1 {
+            color: white !important;
+            font-weight: 800;
+            font-size: 2.2rem;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .cz-custom-header .subtext {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 400;
+            font-size: 1.05rem;
+        }
+
+        .home-btn-cz {
+            position: absolute;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .home-btn-cz:hover {
+            background: white;
+            color: var(--periwinkle);
+            transform: scale(1.05);
+        }
+
+        .cz-streak-container {
+            position: absolute;
+            right: 30px;
+            top: 40px;
+        }
+
+        .cz-streak-badge-modern {
+            background: white;
+            padding: 8px 18px;
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            font-weight: 700;
+            color: var(--periwinkle);
+            font-size: 0.95rem;
+        }
+
+        .cz-streak-fire {
+            color: #FF5722;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container" style="display: flex;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content" style="flex: 1;">
+            <header class="top-header cz-custom-header">
+                <a href="index.html" class="home-btn-cz" title="Back to Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1>Comfort Zone</h1>
+                    <p class="subtext">Push your boundaries, one step at a time.</p>
+                </div>
+
+                <!-- Streak Feature in Header -->
+                <div class="cz-streak-container">
+                    <div class="cz-streak-badge-modern">
+                        <i class="fa-solid fa-fire cz-streak-fire"></i>
+                        <span>3 Day Streak</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="cz-container" style="background: transparent; padding-bottom: 0;">
+
+                <!-- Initial View -->
+                <div class="cz-initial-view" id="initialView">
+                    <div class="cz-rocket-container">
+                        <i class="fa-solid fa-rocket cz-rocket"></i>
+                    </div>
+                    <button class="cz-new-challenge-btn" onclick="showChallenges()">
+                        New Challenge <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <!-- Added subtle helper text -->
+                    <p style="margin-top: 20px; color: #94a3b8; font-size: 0.9rem;">Tap to discover a new way to grow
+                        today.</p>
+                </div>
+
+                <!-- Challenges View -->
+                <div class="cz-challenges-view" id="challengesView">
+                    <div class="cz-categories">
+                        <div class="cz-category-tab active" data-category="unknown" onclick="selectCategory('unknown')">
+                            <div class="cz-category-icon"><i class="fa-solid fa-door-open"></i></div>
+                            <div class="cz-category-label">Facing the Unknown</div>
+                        </div>
+                        <div class="cz-category-tab" data-category="perfectionism"
+                            onclick="selectCategory('perfectionism')">
+                            <div class="cz-category-icon"><i class="fa-solid fa-bullseye"></i></div>
+                            <div class="cz-category-label">No Perfect</div>
+                        </div>
+                        <div class="cz-category-tab" data-category="social" onclick="selectCategory('social')">
+                            <div class="cz-category-icon"><i class="fa-solid fa-users"></i></div>
+                            <div class="cz-category-label">Social Skills</div>
+                        </div>
+                        <div class="cz-category-tab" data-category="vulnerability"
+                            onclick="selectCategory('vulnerability')">
+                            <div class="cz-category-icon"><i class="fa-solid fa-heart"></i></div>
+                            <div class="cz-category-label">Open Heart</div>
+                        </div>
+                        <div class="cz-category-tab" data-category="creativity" onclick="selectCategory('creativity')">
+                            <div class="cz-category-icon"><i class="fa-solid fa-palette"></i></div>
+                            <div class="cz-category-label">Creative Risks</div>
+                        </div>
+                    </div>
+
+                    <div class="cz-carousel-wrapper">
+                        <div class="cz-carousel-container" id="carousel">
+                            <!-- Cards will be injected here -->
+                        </div>
+                    </div>
+
+                    <div class="cz-footer">
+                        <button class="cz-generate-btn" id="generateBtn" onclick="generateChallenges()" title="Refresh">
+                            <i class="fa-solid fa-rotate-right"></i>
+                        </button>
+                        <div class="cz-generate-label">Refresh</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Bar (Matching original app) -->
+            <nav class="bottom-nav">
+                <a href="index.html" class="nav-item">
+                    <i class="fa-solid fa-house"></i>
+                    <span>Home</span>
+                </a>
+                <a href="community.html" class="nav-item">
+                    <i class="fa-solid fa-users"></i>
+                    <span>Community</span>
+                </a>
+                <div class="fab-container">
+                    <div class="fab">
+                        <i class="fa-solid fa-face-smile"></i>
+                    </div>
+                </div>
+                <a href="goals.html" class="nav-item">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span>Goals</span>
+                </a>
+                <a href="tools.html" class="nav-item active">
+                    <i class="fa-solid fa-toolbox"></i>
+                    <span>Tools</span>
+                </a>
+            </nav>
+
+            <script src="comfort-zone-logic.js"></script>
+        </main>
+    </div>
+</body>
+
+</html>

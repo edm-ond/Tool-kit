@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Flow - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .game-container {
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 2px;
+            background: #fff;
+            padding: 10px;
+            border-radius: 12px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .cell {
+            aspect-ratio: 1;
+            border-radius: 4px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .color-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.active {
+            border-color: var(--slate);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 style="color: white;">Color Flow</h1>
+                    <p class="subtext">Fill the board with a single color. Moves left: <strong id="moves">25</strong>
+                    </p>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <a href="games.html" class="back-link" style="display: none;"><i class="fa-solid fa-arrow-left"></i>
+                    Back to Games</a>
+
+                <div id="grid" class="grid"></div>
+
+                <div class="controls" id="colorControls"></div>
+
+                <div style="margin-top: 30px;">
+                    <button class="submit-btn" onclick="initGame()">New Game</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        const colors = ['#8F84D8', '#48BB78', '#F56565', '#ECC94B', '#4299E1', '#ED64A6'];
+        const gridSize = 12;
+        let gridState = [];
+        let moves = 25;
+        const gridElement = document.getElementById('grid');
+        const movesElement = document.getElementById('moves');
+
+        function initGame() {
+            gridState = [];
+            moves = 25;
+            movesElement.textContent = moves;
+            gridElement.innerHTML = '';
+
+            for (let i = 0; i < gridSize * gridSize; i++) {
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                gridState.push(color);
+                const cell = document.createElement('div');
+                cell.className = 'cell';
+                cell.style.backgroundColor = color;
+                gridElement.appendChild(cell);
+            }
+        }
+
+        const controls = document.getElementById('colorControls');
+        colors.forEach(color => {
+            const btn = document.createElement('div');
+            btn.className = 'color-btn';
+            btn.style.backgroundColor = color;
+            btn.onclick = () => floodFill(color);
+            controls.appendChild(btn);
+        });
+
+        function floodFill(newColor) {
+            const startColor = gridState[0];
+            if (startColor === newColor || moves <= 0) return;
+
+            const seen = new Set();
+            const queue = [0];
+            seen.add(0);
+
+            while (queue.length > 0) {
+                const idx = queue.shift();
+                gridState[idx] = newColor;
+
+                const r = Math.floor(idx / gridSize);
+                const c = idx % gridSize;
+
+                [[0, 1], [0, -1], [1, 0], [-1, 0]].forEach(([dr, dc]) => {
+                    const nr = r + dr, nc = c + dc;
+                    const nidx = nr * gridSize + nc;
+                    if (nr >= 0 && nr < gridSize && nc >= 0 && nc < gridSize &&
+                        !seen.has(nidx) && gridState[nidx] === startColor) {
+                        seen.add(nidx);
+                        queue.push(nidx);
+                    }
+                });
+            }
+
+            moves--;
+            movesElement.textContent = moves;
+            updateDisplay();
+
+            if (gridState.every(c => c === newColor)) {
+                setTimeout(() => alert("Victory! You've brought harmony to the board."), 100);
+            } else if (moves === 0) {
+                setTimeout(() => alert("Game Over. Try again to find the flow."), 100);
+            }
+        }
+
+        function updateDisplay() {
+            const cells = gridElement.children;
+            gridState.forEach((color, i) => {
+                cells[i].style.backgroundColor = color;
+            });
+        }
+
+        initGame();
+    </script>
+</body>
+
+</html>

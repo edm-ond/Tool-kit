@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chill Zone - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        :root {
+            --chill-primary: #4F46E5;
+            --chill-accent: #818CF8;
+            --chill-bg: #F8FAFC;
+            --chill-card-bg: #FFFFFF;
+            --chill-text: #1E293B;
+            --chill-text-muted: #64748B;
+            --glass-bg: rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.4);
+        }
+
+        body {
+            background-color: var(--chill-bg);
+            background-image:
+                radial-gradient(at 0% 0%, rgba(79, 70, 229, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(129, 140, 248, 0.05) 0px, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            color: var(--chill-text);
+        }
+
+        .chill-header {
+            background: linear-gradient(135deg, #4338CA 0%, #6366F1 100%);
+            padding: 80px 20px 60px;
+            color: white;
+            text-align: center;
+            position: relative;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.15);
+            overflow: hidden;
+        }
+
+        .chill-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -10%;
+            width: 50%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            transform: rotate(-20deg);
+        }
+
+        .back-btn {
+            position: absolute;
+            left: 20px;
+            top: 30px;
+            color: white;
+            font-size: 20px;
+            text-decoration: none;
+            cursor: pointer;
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            z-index: 10;
+        }
+
+        .back-btn:hover {
+            background: white;
+            color: var(--chill-primary);
+            transform: translateX(-3px);
+        }
+
+        .chill-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: -0.5px;
+            position: relative;
+        }
+
+        .chill-subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+            font-weight: 400;
+            max-width: 300px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .exercise-list {
+            max-width: 600px;
+            margin: 0 auto 120px;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 16px;
+        }
+
+        .exercise-card {
+            background: var(--chill-card-bg);
+            border-radius: 24px;
+            padding: 24px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 10px 15px -3px rgba(0, 0, 0, 0.03);
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .exercise-card::after {
+            content: '';
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%) translateX(10px);
+            opacity: 0;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            content: "\f054";
+            /* chevron-right */
+            font-size: 0.9rem;
+            color: var(--chill-accent);
+            transition: all 0.3s;
+        }
+
+        .exercise-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.02);
+            border-color: var(--chill-accent);
+        }
+
+        .exercise-card:hover::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(0);
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: all 0.3s;
+        }
+
+        .play-icon.blue {
+            background: #EEF2FF;
+            color: #4F46E5;
+        }
+
+        .play-icon.lavender {
+            background: #F5F3FF;
+            color: #8B5CF6;
+        }
+
+        .play-icon.sky {
+            background: #F0F9FF;
+            color: #0EA5E9;
+        }
+
+        .exercise-card:hover .play-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .exercise-info {
+            flex: 1;
+        }
+
+        .exercise-name {
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--chill-text);
+            margin-bottom: 6px;
+        }
+
+        .exercise-desc {
+            font-size: 0.95rem;
+            color: var(--chill-text-muted);
+            line-height: 1.5;
+            padding-right: 20px;
+        }
+
+        .exercise-duration {
+            font-size: 0.8rem;
+            color: var(--chill-accent);
+            font-weight: 700;
+            background: rgba(129, 140, 248, 0.1);
+            padding: 4px 10px;
+            border-radius: 100px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Breathing Simulation Modal */
+        .simulation-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, #FFFFFF 0%, #F1F5F9 100%);
+            z-index: 5000;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .simulation-modal.active {
+            display: flex;
+        }
+
+        .breathing-visual-container {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .breathing-circle-outer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: rgba(79, 70, 229, 0.05);
+            transition: all 4s ease-in-out;
+        }
+
+        .breathing-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #6366F1 0%, #A5B4FC 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 50px rgba(99, 102, 241, 0.2);
+            z-index: 2;
+            transition: transform 4s ease-in-out;
+        }
+
+        .simulation-text {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--chill-primary);
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+
+        .simulation-instruction {
+            font-size: 1.1rem;
+            color: var(--chill-text-muted);
+            max-width: 320px;
+            margin-bottom: 60px;
+            line-height: 1.6;
+        }
+
+        .close-simulation {
+            background: var(--chill-text);
+            border: none;
+            padding: 16px 40px;
+            border-radius: 16px;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close-simulation:hover {
+            transform: scale(1.05);
+            background: #000;
+        }
+
+        /* Info Modal Modern */
+        .info-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 5000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .info-modal-content {
+            background: white;
+            border-radius: 32px;
+            padding: 40px;
+            width: 90%;
+            max-width: 440px;
+            text-align: center;
+            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            animation: modalFadeUp 0.4s ease-out;
+        }
+
+        @keyframes modalFadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .info-modal i {
+            font-size: 48px;
+            color: var(--chill-primary);
+            margin-bottom: 24px;
+            display: inline-block;
+            padding: 20px;
+            background: #EEF2FF;
+            border-radius: 24px;
+        }
+
+        .info-modal h3 {
+            margin-bottom: 16px;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--chill-text);
+        }
+
+        .info-modal p {
+            color: var(--chill-text-muted);
+            line-height: 1.7;
+            margin-bottom: 30px;
+            font-size: 1.05rem;
+        }
+
+        .info-modal button {
+            background: var(--chill-primary);
+            color: white;
+            border: none;
+            padding: 16px 48px;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .info-modal button:hover {
+            background: #4338CA;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(79, 70, 229, 0.2);
+        }
+
+        /* Consistency Nav Fixes */
+        .bottom-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(241, 245, 249, 1);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a></li>
+                    <li><a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a></li>
+                    <li><a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a></li>
+                    <li><a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li><a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a></li>
+                    <li><a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a></li>
+                    <li class="emergency"><a href="emergency.html"><i
+                                class="fa-solid fa-triangle-exclamation"></i><span>Emergency</span></a></li>
+                    <li><a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="chill-header">
+                <a href="index.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+                <h1 class="chill-title">Chill Zone</h1>
+                <p class="chill-subtitle">Quiet your mind and release the tension from your body.</p>
+            </header>
+
+            <div class="exercise-list">
+                <!-- Calm Breathing -->
+                <div class="exercise-card" onclick="startExercise('breathing')">
+                    <div class="play-icon blue">
+                        <i class="fa-solid fa-wind"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Calm Breathing</div>
+                        <div class="exercise-desc">Slow down your rhythm to calm your nervous system.</div>
+                    </div>
+                    <div class="exercise-duration">2 m</div>
+                </div>
+
+                <!-- Tense and Release -->
+                <div class="exercise-card" onclick="startExercise('tense')">
+                    <div class="play-icon blue">
+                        <i class="fa-solid fa-hand-fist"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Tense and Release</div>
+                        <div class="exercise-desc">Progressively relax every muscle group.</div>
+                    </div>
+                    <div class="exercise-duration">6 m</div>
+                </div>
+
+                <!-- Mental Vacation -->
+                <div class="exercise-card" onclick="startExercise('vacation')">
+                    <div class="play-icon lavender">
+                        <i class="fa-solid fa-umbrella-beach"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Mental Vacation</div>
+                        <div class="exercise-desc">Transport your mind to your happy place.</div>
+                    </div>
+                    <div class="exercise-duration">4 m</div>
+                </div>
+
+                <!-- Test Anxiety -->
+                <div class="exercise-card" onclick="startExercise('test')">
+                    <div class="play-icon lavender">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Study Focus</div>
+                        <div class="exercise-desc">Prepare your mind for exams and big tasks.</div>
+                    </div>
+                    <div class="exercise-duration">6 m</div>
+                </div>
+
+                <!-- Social Anxiety -->
+                <div class="exercise-card" onclick="startExercise('social')">
+                    <div class="play-icon sky">
+                        <i class="fa-solid fa-comments"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Social Presence</div>
+                        <div class="exercise-desc">Feel grounded and confident around others.</div>
+                    </div>
+                    <div class="exercise-duration">5 m</div>
+                </div>
+
+                <!-- Body Scan -->
+                <div class="exercise-card" onclick="startExercise('bodyscan')">
+                    <div class="play-icon lavender">
+                        <i class="fa-solid fa-child"></i>
+                    </div>
+                    <div class="exercise-info">
+                        <div class="exercise-name">Full Body Scan</div>
+                        <div class="exercise-desc">A journey through physical sensations.</div>
+                    </div>
+                    <div class="exercise-duration">6 m</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Breathing Simulation Modal -->
+    <div id="breathingModal" class="simulation-modal">
+        <div class="breathing-visual-container">
+            <div class="breathing-circle-outer" id="breathCircleOuter"></div>
+            <div class="breathing-circle" id="breathCircle"></div>
+        </div>
+        <div class="simulation-text" id="breathText">Ready?</div>
+        <div class="simulation-instruction" id="breathInstruction">Find a comfortable position.</div>
+        <button class="close-simulation" onclick="stopExercise('breathing')">End Session</button>
+    </div>
+
+    <!-- Info Modal -->
+    <div id="infoModal" class="info-modal" onclick="closeInfoModal(event)">
+        <div class="info-modal-content" onclick="event.stopPropagation()">
+            <i id="infoIcon" class="fa-solid fa-info-circle"></i>
+            <h3 id="infoTitle">Exercise Name</h3>
+            <p id="infoText">Exercise instructions go here.</p>
+            <button onclick="closeInfoModal()">I'm ready</button>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item active">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        let breatheTimer = null;
+        let isBreatheActive = false;
+
+        function startExercise(type) {
+            if (type === 'breathing') {
+                document.getElementById('breathingModal').classList.add('active');
+                startBreatheCycle();
+            } else {
+                showInfo(type);
+            }
+        }
+
+        function stopExercise(type) {
+            if (type === 'breathing') {
+                document.getElementById('breathingModal').classList.remove('active');
+                isBreatheActive = false;
+                clearTimeout(breatheTimer);
+                const circle = document.getElementById('breathCircle');
+                const outer = document.getElementById('breathCircleOuter');
+                circle.style.transform = 'scale(1)';
+                outer.style.transform = 'scale(1)';
+            }
+        }
+
+        function startBreatheCycle() {
+            isBreatheActive = true;
+            runBreatheCycle();
+        }
+
+        function runBreatheCycle() {
+            if (!isBreatheActive) return;
+
+            const circle = document.getElementById('breathCircle');
+            const outer = document.getElementById('breathCircleOuter');
+            const text = document.getElementById('breathText');
+            const instruction = document.getElementById('breathInstruction');
+
+            // Inhale (4s)
+            text.innerText = "Inhale...";
+            instruction.innerText = "Breathe in slowly through your nose.";
+            circle.style.transition = "transform 4s ease-in-out";
+            outer.style.transition = "transform 4s ease-in-out, opacity 4s";
+            circle.style.transform = "scale(1.6)";
+            outer.style.transform = "scale(1.8)";
+            outer.style.opacity = "1";
+
+            breatheTimer = setTimeout(() => {
+                if (!isBreatheActive) return;
+                // Hold (7s)
+                text.innerText = "Hold...";
+                instruction.innerText = "Just be still for a moment.";
+
+                breatheTimer = setTimeout(() => {
+                    if (!isBreatheActive) return;
+                    // Exhale (8s)
+                    text.innerText = "Exhale...";
+                    instruction.innerText = "Slowly release the tension.";
+                    circle.style.transition = "transform 8s ease-in-out";
+                    outer.style.transition = "transform 8s ease-in-out, opacity 8s";
+                    circle.style.transform = "scale(1)";
+                    outer.style.transform = "scale(1)";
+                    outer.style.opacity = "0.2";
+
+                    breatheTimer = setTimeout(runBreatheCycle, 8000);
+                }, 7000);
+            }, 4000);
+        }
+
+        const exerciseInfo = {
+            tense: {
+                title: "Tense and Release",
+                icon: "fa-hand-fist",
+                text: "Focus on one muscle group at a time. Tense for 5 seconds, then let it go completely. Feel the wave of relaxation wash over you."
+            },
+            vacation: {
+                title: "Mental Vacation",
+                icon: "fa-umbrella-beach",
+                text: "Imagine your safe space. What do you see? What do you hear? Let the details become vivid as you distance yourself from stress."
+            },
+            test: {
+                title: "Study Focus",
+                icon: "fa-graduation-cap",
+                text: "Visualize your success. See yourself working calmly and effectively. You have everything you need to succeed within you."
+            },
+            social: {
+                title: "Social Presence",
+                icon: "fa-comments",
+                text: "Ground yourself in the present moment. Focus on your feet on the ground. You belong here, and your presence is valued."
+            },
+            bodyscan: {
+                title: "Full Body Scan",
+                icon: "fa-child",
+                text: "Gently move your awareness from your toes to your head. Notice any sensations without trying to change them. Just observe."
+            }
+        };
+
+        function showInfo(type) {
+            const info = exerciseInfo[type];
+            document.getElementById('infoTitle').innerText = info.title;
+            document.getElementById('infoText').innerText = info.text;
+            document.getElementById('infoIcon').className = `fa-solid ${info.icon}`;
+            document.getElementById('infoModal').style.display = 'flex';
+        }
+
+        function closeInfoModal(e) {
+            document.getElementById('infoModal').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

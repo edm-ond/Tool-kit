@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pattern Mania - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .game-container {
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .pattern-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px auto;
+            width: 300px;
+        }
+
+        .pad {
+            aspect-ratio: 1;
+            border-radius: 20px;
+            cursor: pointer;
+            opacity: 0.6;
+            transition: all 0.2s;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .pad.active {
+            opacity: 1;
+            transform: scale(0.95);
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        .pad-0 {
+            background-color: #8F84D8;
+            color: #8F84D8;
+        }
+
+        .pad-1 {
+            background-color: #48BB78;
+            color: #48BB78;
+        }
+
+        .pad-2 {
+            background-color: #F56565;
+            color: #F56565;
+        }
+
+        .pad-3 {
+            background-color: #4299E1;
+            color: #4299E1;
+        }
+
+        .score {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--slate);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 style="color: white;">Pattern Mania</h1>
+                    <p class="subtext">Watch the sequence and repeat it. Trust your memory.</p>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <a href="games.html" class="back-link" style="display: none;"><i class="fa-solid fa-arrow-left"></i>
+                    Back to Games</a>
+
+                <div class="score">Round: <span id="round">1</span></div>
+
+                <div class="pattern-grid">
+                    <div class="pad pad-0" onclick="handlePad(0)"></div>
+                    <div class="pad pad-1" onclick="handlePad(1)"></div>
+                    <div class="pad pad-2" onclick="handlePad(2)"></div>
+                    <div class="pad pad-3" onclick="handlePad(3)"></div>
+                </div>
+
+                <button class="submit-btn" onclick="startGame()" id="startBtn">Start Challenge</button>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        let sequence = [];
+        let playerSequence = [];
+        let round = 1;
+        let isPlaying = false;
+
+        function startGame() {
+            sequence = [];
+            playerSequence = [];
+            round = 1;
+            isPlaying = true;
+            document.getElementById('startBtn').style.display = 'none';
+            nextRound();
+        }
+
+        function nextRound() {
+            playerSequence = [];
+            document.getElementById('round').textContent = round;
+            sequence.push(Math.floor(Math.random() * 4));
+            playSequence();
+        }
+
+        async function playSequence() {
+            isPlaying = false;
+            for (const colorIdx of sequence) {
+                await flashPad(colorIdx);
+                await new Promise(r => setTimeout(r, 300));
+            }
+            isPlaying = true;
+        }
+
+        function flashPad(idx) {
+            return new Promise(r => {
+                const pad = document.querySelector(`.pad-${idx}`);
+                pad.classList.add('active');
+                setTimeout(() => {
+                    pad.classList.remove('active');
+                    r();
+                }, 500);
+            });
+        }
+
+        function handlePad(idx) {
+            if (!isPlaying) return;
+
+            playerSequence.push(idx);
+            flashPad(idx);
+
+            const currentMove = playerSequence.length - 1;
+            if (playerSequence[currentMove] !== sequence[currentMove]) {
+                alert(`Game Over! You reached round ${round}.`);
+                document.getElementById('startBtn').style.display = 'inline-block';
+                isPlaying = false;
+                return;
+            }
+
+            if (playerSequence.length === sequence.length) {
+                round++;
+                isPlaying = false;
+                setTimeout(nextRound, 1000);
+            }
+        }
+    </script>
+</body>
+
+</html>

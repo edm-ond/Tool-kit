@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tools Hub - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+
+        .tool-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 30px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            box-shadow: var(--soft-shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--hover-shadow);
+            border-color: var(--lavender);
+        }
+
+        .tool-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            background: var(--bg-blue);
+            color: var(--periwinkle);
+            transition: transform 0.3s;
+        }
+
+        .tool-card:hover .tool-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .tool-card h3 {
+            font-size: 1.4rem;
+            color: var(--slate);
+        }
+
+        .tool-card p {
+            font-size: 0.95rem;
+            color: var(--slate);
+            opacity: 0.8;
+            line-height: 1.5;
+        }
+
+        .tool-btn {
+            background: var(--periwinkle);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            font-family: inherit;
+        }
+
+        .tool-btn:hover {
+            background: var(--lavender);
+            transform: translateY(-2px);
+        }
+
+        .tool-btn.secondary {
+            background: #E8EAF6;
+            /* Solid light lavender */
+            color: var(--periwinkle);
+            margin-top: 10px;
+        }
+
+        /* Active Tool Styles */
+        .breathing-exercise-active,
+        .grounding-active,
+        .meditation-active {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .breathing-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--lavender);
+            transition: all 4s ease-in-out;
+            box-shadow: 0 0 30px rgba(184, 185, 230, 0.4);
+        }
+
+        .breathing-instruction {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: var(--periwinkle);
+        }
+
+        .tool-actions {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li class="active" data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header bg-nature-retreat"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 data-i18n="tools_title">Wellbeing Tools</h1>
+                    <p class="subtext">Simple exercises to help you find calm and focus.</p>
+                </div>
+            </header>
+
+            <!-- Consolidated Wellbeing Tools Section -->
+            <div class="section-header" style="margin-top:40px;">
+                <h2 style="font-size:1.5rem; color:var(--slate);">Your Wellbeing Tools</h2>
+                <p>Interactive exercises designed to support your mental health journey.</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Tool: Breathing -->
+                <div class="card tool-card" onclick="window.location.href='breathe.html'">
+                    <div class="tool-icon"><i class="fa-solid fa-wind"></i></div>
+                    <h3>Breathing Trainer</h3>
+                    <p>Techniques like 4-7-8 and Box breathing to calm your nervous system.</p>
+                    <button class="tool-btn">Start Exercise</button>
+                </div>
+
+
+
+
+
+
+
+
+
+                <!-- Tool: CBT Journaling -->
+                <div class="card tool-card journaling" onclick="window.location.href='journal.html'">
+                    <div class="tool-icon"><i class="fa-solid fa-book"></i></div>
+                    <h3>CBT Journal</h3>
+                    <p>Expressive writing prompts to help you navigate thoughts and feelings.</p>
+                    <button class="tool-btn">Open Journal</button>
+                </div>
+
+
+
+
+
+                <!-- Tool: Healthy Thinking -->
+                <div class="card tool-card healthy-thinking" onclick="window.location.href='healthy-thinking.html'">
+                    <div class="tool-icon"><i class="fa-solid fa-brain"></i></div>
+                    <h3>Healthy Thinking</h3>
+                    <p>CBT-based tools to challenge anxious thoughts and find balance.</p>
+                    <button class="tool-btn">Open Tools</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <div class="fab-container" style="position: relative; top: -20px; z-index: 1001;">
+            <div class="fab"
+                style="width: 65px; height: 65px; background: var(--header-grad); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; box-shadow: 0 8px 15px rgba(143, 132, 216, 0.4); border: 5px solid white; transition: all 0.3s; cursor: pointer;">
+                <i class="fa-solid fa-face-smile"></i>
+            </div>
+        </div>
+
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item active">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+    </nav>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof applyLocalization === 'function') applyLocalization();
+        });
+    </script>
+</body>
+
+</html>

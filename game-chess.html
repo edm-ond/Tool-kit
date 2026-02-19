@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chess - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .game-container {
+            max-width: 800px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .chess-board {
+            width: 480px;
+            max-width: 95vw;
+            height: 480px;
+            max-height: 95vw;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            grid-template-rows: repeat(8, 1fr);
+            border: 10px solid var(--periwinkle);
+            border-radius: 8px;
+            box-shadow: var(--soft-shadow);
+            user-select: none;
+        }
+
+        .square {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5vw;
+            cursor: pointer;
+        }
+
+        @media (min-width: 480px) {
+            .square {
+                font-size: 40px;
+            }
+        }
+
+        .square.white {
+            background-color: #f0f2f5;
+        }
+
+        .square.black {
+            background-color: #8F84D8;
+        }
+
+        .square.selected {
+            background-color: #f6e05e !important;
+        }
+
+        .square.available {
+            position: relative;
+        }
+
+        .square.available::after {
+            content: '';
+            width: 15px;
+            height: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .piece {
+            transition: transform 0.2s;
+            z-index: 2;
+        }
+
+        .piece.white {
+            color: #fff;
+            text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+        }
+
+        .piece.black {
+            color: #333;
+        }
+
+        .game-info {
+            margin-top: 20px;
+            padding: 20px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .status {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--slate);
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 20px;
+            color: var(--slate);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link:hover {
+            color: var(--periwinkle);
+        }
+
+        @media (max-width: 550px) {
+            .chess-board {
+                border-width: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 style="color: white;">Mindcare Chess</h1>
+                    <p class="subtext">Focus on your strategy. Every move is a step towards mental clarity.</p>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <a href="games.html" class="back-link" style="display: none;"><i class="fa-solid fa-arrow-left"></i>
+                    Back to Games</a>
+
+                <div id="board" class="chess-board"></div>
+
+                <div class="game-info">
+                    <div id="status" class="status">White's Turn</div>
+                    <button class="submit-btn" onclick="resetGame()">New Game</button>
+                    <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.7;">Focus on your strategy. Every move is
+                        a step towards mental clarity.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        const boardElement = document.getElementById('board');
+        const statusElement = document.getElementById('status');
+        let selectedSquare = null;
+        let turn = 'white';
+        let boardState = [];
+
+        const pieces = {
+            white: { k: '♔', q: '♕', r: '♖', b: '♗', n: '♘', p: '♙' },
+            black: { k: '♚', q: '♛', r: '♜', b: '♝', n: '♞', p: '♟' }
+        };
+
+        function initBoard() {
+            boardState = [
+                ['r', 'n', 'b', 'q', 'k', 'b', 'n', 'r'],
+                ['p', 'p', 'p', 'p', 'p', 'p', 'p', 'p'],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['', '', '', '', '', '', '', ''],
+                ['P', 'P', 'P', 'P', 'P', 'P', 'P', 'P'],
+                ['R', 'N', 'B', 'Q', 'K', 'B', 'N', 'R']
+            ];
+            renderBoard();
+        }
+
+        function renderBoard() {
+            boardElement.innerHTML = '';
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    const square = document.createElement('div');
+                    square.className = `square ${(r + c) % 2 === 0 ? 'white' : 'black'}`;
+                    square.dataset.row = r;
+                    square.dataset.col = c;
+
+                    const char = boardState[r][c];
+                    if (char) {
+                        const piece = document.createElement('span');
+                        const isWhite = char === char.toUpperCase();
+                        piece.className = `piece ${isWhite ? 'white' : 'black'}`;
+                        piece.textContent = isWhite ? pieces.white[char.toLowerCase()] : pieces.black[char];
+                        square.appendChild(piece);
+                    }
+
+                    square.onclick = () => handleSquareClick(r, c);
+                    boardElement.appendChild(square);
+                }
+            }
+        }
+
+        function handleSquareClick(r, c) {
+            const char = boardState[r][c];
+            const isWhite = char && char === char.toUpperCase();
+
+            // Deselect if clicking same square
+            if (selectedSquare && selectedSquare.r === r && selectedSquare.c === c) {
+                selectedSquare = null;
+                clearHighlights();
+                return;
+            }
+
+            // Select piece
+            if (char && ((turn === 'white' && isWhite) || (turn === 'black' && !isWhite))) {
+                selectedSquare = { r, c };
+                clearHighlights();
+                highlightSquare(r, c, 'selected');
+                return;
+            }
+
+            // Move piece
+            if (selectedSquare) {
+                if (isValidMove(selectedSquare.r, selectedSquare.c, r, c)) {
+                    boardState[r][c] = boardState[selectedSquare.r][selectedSquare.c];
+                    boardState[selectedSquare.r][selectedSquare.c] = '';
+
+                    turn = turn === 'white' ? 'black' : 'white';
+                    statusElement.textContent = `${turn.charAt(0).toUpperCase() + turn.slice(1)}'s Turn`;
+                    selectedSquare = null;
+                    clearHighlights();
+                    renderBoard();
+
+                    // Basic check detection (simplified)
+                    if (isGameOver()) {
+                        statusElement.textContent = `Checkmate! ${turn === 'white' ? 'Black' : 'White'} wins!`;
+                    }
+                }
+            }
+        }
+
+        function isValidMove(sr, sc, dr, dc) {
+            // Very simplified move validation for this interactive mockup
+            // Real chess logic would be much larger, but we'll implement basic captures/movement
+            const char = boardState[sr][sc];
+            if (!char) return false;
+
+            const targetChar = boardState[dr][dc];
+            if (targetChar) {
+                const targetIsWhite = targetChar === targetChar.toUpperCase();
+                const sourceIsWhite = char === char.toUpperCase();
+                if (targetIsWhite === sourceIsWhite) return false; // Can't take own piece
+            }
+
+            return true; // Simple sandbox mode: all moves allowed as long as not taking own pieces
+        }
+
+        function highlightSquare(r, c, type) {
+            const square = boardElement.children[r * 8 + c];
+            square.classList.add(type);
+        }
+
+        function clearHighlights() {
+            Array.from(boardElement.children).forEach(s => {
+                s.classList.remove('selected', 'available');
+            });
+        }
+
+        function isGameOver() {
+            // Check if king exists for both
+            let whiteKing = false, blackKing = false;
+            for (let r = 0; r < 8; r++) {
+                for (let c = 0; c < 8; c++) {
+                    if (boardState[r][c] === 'K') whiteKing = true;
+                    if (boardState[r][c] === 'k') blackKing = true;
+                }
+            }
+            return !whiteKing || !blackKing;
+        }
+
+        function resetGame() {
+            turn = 'white';
+            statusElement.textContent = "White's Turn";
+            selectedSquare = null;
+            initBoard();
+        }
+
+        initBoard();
+    </script>
+</body>
+
+</html>

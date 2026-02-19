@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coping Cards - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --coping-blue: #1D4ED8;
+            --coping-blue-light: #EFF6FF;
+            --coping-blue-dark: #1E40AF;
+            --coping-white: #FFFFFF;
+            --text-dark: #1E293B;
+            --bg-gray: #F8FAFC;
+        }
+
+        body {
+            background-color: #f6f8fb;
+            background-image: radial-gradient(at 0% 0%, rgba(29, 78, 216, 0.02) 0, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(29, 78, 216, 0.02) 0, transparent 50%);
+            min-height: 100vh;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        .coping-header {
+            background: linear-gradient(135deg, var(--coping-blue) 0%, var(--coping-blue-dark) 100%);
+            padding: 60px 20px;
+            color: white;
+            text-align: center;
+            border-bottom: none;
+            margin-bottom: 0;
+            position: relative;
+            box-shadow: 0 4px 30px rgba(29, 78, 216, 0.1);
+        }
+
+        .home-btn {
+            position: absolute;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.15);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            color: white;
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .home-btn:hover {
+            background: white;
+            color: var(--coping-blue);
+            transform: translateY(-50%) scale(1.08);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .coping-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 60px 20px 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Carousel Main Wrapper */
+        .carousel-outer-wrapper {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-bottom: 60px;
+        }
+
+        .carousel-main-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            gap: 20px;
+            max-width: 750px;
+            position: relative;
+        }
+
+        .cards-wrapper {
+            background: var(--coping-white);
+            border-radius: 40px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.08);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            width: 100%;
+            max-width: 480px;
+        }
+
+        .carousel-view {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .card-carousel {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            width: 100%;
+            height: 100%;
+        }
+
+        .coping-card {
+            flex: 0 0 100%;
+            background: #fcfdfe;
+            border: 1px solid #edf2f7;
+            border-radius: 35px;
+            padding: 40px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            height: 100%;
+            color: var(--coping-blue);
+            transition: all 0.5s ease;
+        }
+
+        .coping-card p {
+            font-size: 1.7rem;
+            line-height: 1.4;
+            color: inherit;
+            font-weight: 700;
+            margin: 0;
+            transition: opacity 0.3s;
+        }
+
+        /* Nav Buttons Outside box */
+        .nav-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: white;
+            border: none;
+            box-shadow: 0 10px 20px rgba(29, 78, 216, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 20;
+            color: var(--coping-blue);
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+
+        .nav-btn:hover {
+            background: var(--coping-blue);
+            color: white;
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(29, 78, 216, 0.15);
+        }
+
+        /* Dots Outside box */
+        .indicator-dots {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 30px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .dot.active {
+            background: var(--coping-blue);
+            width: 32px;
+            border-radius: 6px;
+        }
+
+        /* Improved Categories Layout */
+        .category-section {
+            width: 100%;
+            margin-top: 50px;
+            padding-top: 50px;
+            border-top: 1px solid #edf2f7;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category-title {
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: #94a3b8;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+            text-align: center;
+        }
+
+        .category-chips {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            max-width: 900px;
+        }
+
+        .category-chip {
+            padding: 14px 24px;
+            border-radius: 100px;
+            background: white;
+            border: 1px solid #e2e8f0;
+            color: #64748b;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .category-chip i {
+            font-size: 1.1rem;
+            color: var(--coping-blue);
+            transition: color 0.3s;
+        }
+
+        .category-chip:hover {
+            border-color: var(--coping-blue);
+            background: var(--coping-blue-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(29, 78, 216, 0.08);
+        }
+
+        .category-chip.active {
+            background: var(--coping-blue);
+            color: white;
+            border-color: var(--coping-blue);
+            box-shadow: 0 10px 25px rgba(29, 78, 216, 0.2);
+            transform: translateY(-3px);
+        }
+
+        .category-chip.active i {
+            color: white;
+        }
+
+        /* Surprise Me Button (Special Case) */
+        .category-chip[data-cat="Surprise"] {
+            background: linear-gradient(135deg, #1D4ED8 0%, #4F46E5 100%);
+            color: white;
+            border: none;
+        }
+
+        .category-chip[data-cat="Surprise"] i {
+            color: white;
+        }
+
+        /* Flip Card Styles - Refined */
+        .coping-card.surprise-mode {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            perspective: 1200px;
+            padding: 0;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .coping-card.surprise-mode.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front,
+        .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 35px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .flip-card-front {
+            background: white;
+            color: var(--coping-blue);
+            border: 3px dashed var(--coping-blue-light);
+        }
+
+        .flip-card-front i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: var(--coping-blue);
+        }
+
+        .flip-card-front p {
+            color: var(--coping-blue) !important;
+            margin-top: 15px;
+            font-weight: 800;
+            font-size: 1.2rem !important;
+        }
+
+        .flip-card-back {
+            background: var(--coping-blue);
+            color: white;
+            transform: rotateY(180deg);
+            border: none;
+        }
+
+        .flip-card-back p {
+            font-size: 1.4rem;
+        }
+
+        @media (max-width: 768px) {
+            .carousel-main-container {
+                gap: 10px;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .coping-container {
+                padding-top: 30px;
+            }
+
+            .cards-wrapper {
+                padding: 30px 20px;
+            }
+
+            .carousel-view {
+                max-width: 100%;
+            }
+
+            .category-chips {
+                gap: 10px;
+            }
+
+            .coping-card p {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="deco-blob blob-1"></div>
+    <div class="deco-blob blob-2"></div>
+
+    <header class="coping-header">
+        <a href="index.html" class="home-btn" title="Back to Home">
+            <i class="fa-solid fa-house"></i>
+        </a>
+        <h1 style="font-size: 1.8rem; font-weight: 700;">Coping Cards</h1>
+        <p style="opacity: 0.9; margin-top: 5px;">Gentle reminders to help you through the moment</p>
+    </header>
+
+    <main class="coping-container">
+        <div class="carousel-outer-wrapper">
+            <div class="carousel-main-container">
+                <button class="nav-btn prev-btn" id="prevCard"><i class="fa-solid fa-chevron-left"></i></button>
+
+                <div class="cards-wrapper">
+                    <div class="carousel-view">
+                        <div class="card-carousel" id="cardsCarousel">
+                            <!-- Cards injected here -->
+                        </div>
+                    </div>
+                </div>
+
+                <button class="nav-btn next-btn" id="nextCard"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <div class="indicator-dots" id="cardIndicator">
+                <!-- Dots injected here -->
+            </div>
+        </div>
+
+        <div class="category-section">
+            <h2 class="category-title">Explore Categories</h2>
+            <div class="category-chips" id="categoryChips">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </main>
+
+    <!-- Generic Navbar (Simplified) -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+    </nav>
+
+    <script type="module">
+        import { copingData, CATEGORIES } from './coping-logic.js';
+
+        let currentCategory = 'all';
+        let currentIndex = 0;
+        let filteredCards = [];
+        let isMoving = false; // Guard for scrolling glitch
+
+        const carousel = document.getElementById('cardsCarousel');
+        const indicators = document.getElementById('cardIndicator');
+        const chipsContainer = document.getElementById('categoryChips');
+
+        function init() {
+            renderCategories();
+            filterAndRender('all');
+
+            document.getElementById('nextCard').onclick = () => move(1);
+            document.getElementById('prevCard').onclick = () => move(-1);
+
+            // Touch support
+            let startX = 0;
+            carousel.addEventListener('touchstart', (e) => startX = e.touches[0].clientX);
+            carousel.addEventListener('touchend', (e) => {
+                const diff = startX - e.changedTouches[0].clientX;
+                if (Math.abs(diff) > 50) move(diff > 0 ? 1 : -1);
+            });
+        }
+
+        function renderCategories() {
+            chipsContainer.innerHTML = `<div class="category-chip active" data-cat="all"><i class="fa-solid fa-layer-group"></i> All</div>`;
+            Object.entries(CATEGORIES).forEach(([key, value]) => {
+                const chip = document.createElement('div');
+                chip.className = 'category-chip';
+                chip.dataset.cat = key;
+                chip.innerHTML = `<i class="${value.icon}"></i> ${value.label.replace(' Me!', '')}`; // Shorter labels for grid
+                chip.onclick = () => {
+                    if (isMoving) return;
+                    document.querySelectorAll('.category-chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    filterAndRender(key);
+                };
+                chipsContainer.appendChild(chip);
+            });
+        }
+
+        function filterAndRender(cat) {
+            if (isMoving) return;
+            isMoving = true;
+
+            currentCategory = cat;
+            filteredCards = cat === 'all'
+                ? Object.values(copingData).flat()
+                : copingData[cat] || [];
+
+            // Shuffle filtered cards for variety every time
+            filteredCards = [...filteredCards].sort(() => 0.5 - Math.random());
+
+            currentIndex = 0;
+
+            // Fade out cards before rendering new ones
+            carousel.style.opacity = '0';
+            setTimeout(() => {
+                renderCards();
+                updateCarousel(true); // Immediate update while hidden
+                carousel.style.opacity = '1';
+                setTimeout(() => isMoving = false, 600);
+            }, 300);
+        }
+
+        function renderCards() {
+            carousel.innerHTML = filteredCards.map((text, i) => {
+                if (currentCategory === 'Surprise') {
+                    return `
+                    <div class="coping-card surprise-mode" onclick="this.classList.toggle('flipped')">
+                        <div class="flip-card-inner">
+                            <div class="flip-card-front">
+                                <i class="fa-solid fa-gift" style="font-size: 3.5rem;"></i>
+                                <p>Tap to Reveal</p>
+                            </div>
+                            <div class="flip-card-back">
+                                <p>"${text}"</p>
+                            </div>
+                        </div>
+                    </div>`;
+                } else {
+                    return `
+                    <div class="coping-card">
+                        <p>"${text}"</p>
+                    </div>`;
+                }
+            }).join('');
+
+            indicators.innerHTML = filteredCards.map((_, i) => `
+                <div class="dot ${i === 0 ? 'active' : ''}" onclick="goTo(${i})"></div>
+            `).join('');
+
+            // Hide indicators if only 1 card
+            indicators.style.display = filteredCards.length <= 1 ? 'none' : 'flex';
+        }
+
+        function move(dir) {
+            if (isMoving || filteredCards.length <= 1) return;
+            currentIndex = (currentIndex + dir + filteredCards.length) % filteredCards.length;
+            updateCarousel();
+        }
+
+        window.goTo = (index) => {
+            if (isMoving) return;
+            currentIndex = index;
+            updateCarousel();
+        };
+
+        function updateCarousel(immediate = false) {
+            if (immediate) carousel.style.transition = 'none';
+            carousel.style.transform = `translateX(-${currentIndex * 100}%)`;
+            if (immediate) {
+                void carousel.offsetWidth; // force reflow
+                carousel.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
+            }
+
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === currentIndex);
+            });
+        }
+
+        init();
+    </script>
+</body>
+
+</html>

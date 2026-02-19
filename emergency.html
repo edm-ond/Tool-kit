@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Support - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency active" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header emergency-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1>Emergency Support</h1>
+                    <p class="subtext">You are not alone. Immediate help is available.</p>
+                </div>
+            </header>
+
+            <div class="emergency-container">
+                <!-- SOS Action -->
+                <section class="emergency-section primary-action">
+                    <div class="sos-card">
+                        <i class="fa-solid fa-phone-volume"></i>
+                        <h2>One-Tap SOS</h2>
+                        <p>Call your trusted emergency contact immediately.</p>
+                        <a href="tel:+254700000000" class="sos-btn">Call Support (+254 700 000 000)</a>
+                    </div>
+                </section>
+
+                <!-- Urgent Notice -->
+                <section class="emergency-section alert-notice">
+                    <div class="alert-box">
+                        <i class="fa-solid fa-circle-info"></i>
+                        <p><strong>Urgent Need?</strong> If you require immediate psychiatric or medical counseling and
+                            cannot reach a helpline, please visit your nearest hospital and speak to <strong>any
+                                physically available physician</strong> immediately.</p>
+                    </div>
+                </section>
+
+                <!-- Kenya Helplines -->
+                <section class="emergency-section">
+                    <h3>Kenya Local Helplines</h3>
+                    <div class="helpline-grid">
+                        <div class="helpline-card">
+                            <div class="helpline-info">
+                                <h4>Befrienders Kenya</h4>
+                                <p>Suicide prevention and emotional support.</p>
+                            </div>
+                            <a href="tel:+254722178177" class="call-link">+254 722 178 177</a>
+                        </div>
+                        <div class="helpline-card">
+                            <div class="helpline-info">
+                                <h4>Kenya Red Cross</h4>
+                                <p>Emergency dispatch and psychological support.</p>
+                            </div>
+                            <a href="tel:+254703037000" class="call-link">(+254) 703 037 000</a>
+                        </div>
+                        <div class="helpline-card">
+                            <div class="helpline-info">
+                                <h4>GBV Helpline</h4>
+                                <p>Support for Gender-Based Violence survivors.</p>
+                            </div>
+                            <a href="tel:1195" class="call-link">1195 (Toll-Free)</a>
+                        </div>
+                        <div class="helpline-card">
+                            <div class="helpline-info">
+                                <h4>National Suicide Prevention</h4>
+                                <p>Ministry of Health emergency counseling.</p>
+                            </div>
+                            <a href="tel:0800221226" class="call-link">0800 221 226</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+</body>
+
+</html>

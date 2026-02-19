@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li class="active" data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content dashboard-content">
+            <!-- Enhanced Header -->
+            <!-- Refurbished Header -->
+            <header class="dashboard-header-modern">
+                <div class="header-overlay"></div>
+
+                <div class="header-top-row">
+                    <div class="greeting-info">
+                        <div class="date-pill" id="currentDateDisplay">--</div>
+                        <h1 id="greeting" data-i18n="greeting">Hello, Student</h1>
+                        <p id="dailyQuote">"Your mental health is a priority."</p>
+                    </div>
+
+                    <div class="header-actions-group">
+                        <div class="level-ring-wrapper">
+                            <svg class="progress-ring" width="60" height="60">
+                                <circle stroke="rgba(255,255,255,0.2)" stroke-width="4" fill="transparent" r="26"
+                                    cx="30" cy="30" />
+                                <circle class="progress-ring-circle" stroke="#FFD700" stroke-width="4"
+                                    fill="transparent" r="26" cx="30" cy="30" stroke-dasharray="163"
+                                    stroke-dashoffset="40" />
+                            </svg>
+                            <div class="level-content">
+                                <span class="level-num" id="userLevelBadge">1</span>
+                                <span class="level-text">Lvl</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Bottom Row -->
+                <div class="header-bottom-row">
+                    <div class="streak-badge">
+                        <i class="fa-solid fa-fire"></i> <span id="streakCountHeader">0</span> <span
+                            class="badge-label">Streak</span>
+                    </div>
+
+                    <button class="checkin-hero-btn" onclick="openCheckinModal()">
+                        <span>Daily Check-in</span> <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button class="dashboard-toggle-btn-modern" onclick="toggleDashboard()" id="dashboardToggleBtn"
+                        title="Hide/Show Dashboard" aria-label="Toggle Dashboard">
+                        <i class="fa-solid fa-chevron-up"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Dashboard Content (Collapsible) -->
+            <div class="dashboard-collapsible-content" id="dashboardContent">
+
+
+                <!-- Stats Row Modern -->
+                <div class="stats-row-modern">
+                    <div class="stat-card-modern">
+                        <div class="stat-icon-wrapper fire-gradient">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value-modern" id="streakCount">0</span>
+                            <span class="stat-label-modern">Day Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-modern">
+                        <div class="stat-icon-wrapper star-gradient">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value-modern" id="totalCheckins">0</span>
+                            <span class="stat-label-modern">Total Check-ins</span>
+                        </div>
+                    </div>
+                    <div class="stat-card-modern">
+                        <div class="stat-icon-wrapper heart-gradient">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="stat-content">
+                            <span class="stat-value-modern" id="avgMood">Good</span>
+                            <span class="stat-label-modern">Avg. Mood</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dashboard Grid -->
+                <div class="dashboard-grid">
+                    <!-- Daily Focus Widget -->
+                    <div class="card focus-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bullseye"></i> My Daily Focus</h3>
+                        </div>
+                        <div class="focus-input-wrapper">
+                            <input type="text" id="dailyFocusInput" placeholder="What is your main intention for today?"
+                                onchange="saveDailyFocus(this.value)">
+                            <button class="focus-save-btn"
+                                onclick="saveDailyFocus(document.getElementById('dailyFocusInput').value)">
+                                <i class="fa-solid fa-check"></i>
+                            </button>
+                        </div>
+                        <p class="focus-subtitle">Setting an intention helps align your day.</p>
+                    </div>
+
+                    <!-- Wellness Tip Card (Rotates) -->
+                    <div class="card tip-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-lightbulb"></i> Wellness Tip</h3>
+                            <button class="refresh-tip-btn" onclick="window.rotateWellnessTip()" title="New Tip"><i
+                                    class="fa-solid fa-rotate-right"></i></button>
+                        </div>
+                        <div class="tip-content">
+                            <p id="wellnessTipText">Drink a glass of water first thing in the morning to jumpstart your
+                                metabolism.</p>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions Card -->
+                    <div class="card actions-card">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-bolt"></i> Quick Actions</h3>
+                        </div>
+                        <div class="action-buttons-grid">
+                            <button class="action-btn checkin" onclick="window.location.href='daily-checkin.html'">
+                                <div class="btn-icon"><i class="fa-solid fa-plus"></i></div>
+                                <span>Check-in</span>
+                            </button>
+                            <button class="action-btn breathe" onclick="window.location.href='breathe.html'">
+                                <div class="btn-icon"><i class="fa-solid fa-wind"></i></div>
+                                <span>Breathe</span>
+                            </button>
+                            <button class="action-btn journal" onclick="window.location.href='journal.html'">
+                                <div class="btn-icon"><i class="fa-solid fa-book"></i></div>
+                                <span>Journal</span>
+                            </button>
+                            <button class="action-btn game" onclick="window.location.href='comfort-zone.html'">
+                                <div class="btn-icon"><i class="fa-solid fa-mountain"></i></div>
+                                <span>Challenges</span>
+                            </button>
+                        </div>
+                    </div>
+
+
+                </div>
+
+                <!-- Goals Section -->
+                <section class="goals-section">
+
+
+                    <div class="my-goals-container">
+                        <div class="card-header">
+                            <h3><i class="fa-solid fa-list-check"></i> My Goals</h3>
+                        </div>
+
+
+
+                        <div id="goalsList" class="goals-list">
+                            <!-- Goals will be injected here -->
+                            <div class="empty-goals">
+                                <p>You haven't set any goals yet. Start small!</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+
+                <!-- New Tools Section -->
+                <section class="large-tools-section">
+                    <h2 class="section-title">Tools</h2>
+                    <p class="section-subtitle">Choose a tool to help manage your anxiety.</p>
+                    <div class="large-tools-grid">
+                        <div class="large-tool-card thinking" onclick="window.location.href='tools.html'">
+                            <div class="tool-overlay">
+                                <h3>HEALTHY THINKING</h3>
+                            </div>
+                        </div>
+                        <div class="large-tool-card chill" onclick="window.location.href='chill-zone.html'">
+                            <div class="tool-overlay">
+                                <h3>CHILL ZONE</h3>
+                            </div>
+                        </div>
+                        <div class="large-tool-card action" onclick="window.location.href='comfort-zone.html'">
+                            <div class="tool-overlay">
+                                <h3>TAKING ACTION</h3>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                <!-- End Dashboard Content -->
+        </main>
+    </div>
+
+
+    <!-- Daily Check-in Modal -->
+    <div id="checkinModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Daily Check-in</h2>
+                <button class="close-modal" onclick="closeCheckinModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="mood-selector">
+                    <h3>How are you feeling today?</h3>
+                    <div class="mood-grid">
+                        <div class="mood-option" onclick="selectMood(this, 'excellent')">
+                            <i class="fa-solid fa-face-laugh-beam"></i>
+                            <span>Excellent</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'good')">
+                            <i class="fa-solid fa-face-smile"></i>
+                            <span>Good</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'neutral')">
+                            <i class="fa-solid fa-face-meh"></i>
+                            <span>Neutral</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'low')">
+                            <i class="fa-solid fa-face-frown"></i>
+                            <span>Low</span>
+                        </div>
+                        <div class="mood-option" onclick="selectMood(this, 'bad')">
+                            <i class="fa-solid fa-face-sad-tear"></i>
+                            <span>Bad</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="stressSlider">Stress Level</label>
+                            <span class="slider-value" id="stressValue">5</span>
+                        </div>
+                        <input type="range" id="stressSlider" min="0" max="10" value="5" class="custom-slider"
+                            oninput="document.getElementById('stressValue').innerText = this.value">
+                        <div class="slider-labels"><span>Calm</span><span>Stressed</span></div>
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="energySlider">Energy Level</label>
+                            <span class="slider-value" id="energyValue">5</span>
+                        </div>
+                        <input type="range" id="energySlider" min="0" max="10" value="5" class="custom-slider"
+                            oninput="document.getElementById('energyValue').innerText = this.value">
+                        <div class="slider-labels"><span>Low</span><span>High</span></div>
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="motivationSlider">Motivation</label>
+                            <span class="slider-value" id="motivationValue">5</span>
+                        </div>
+                        <input type="range" id="motivationSlider" min="0" max="10" value="5" class="custom-slider"
+                            oninput="document.getElementById('motivationValue').innerText = this.value">
+                        <div class="slider-labels"><span>None</span><span>Driven</span></div>
+                    </div>
+
+                    <div class="slider-item">
+                        <div class="slider-header">
+                            <label for="sleepSlider">Sleep Quality</label>
+                            <span class="slider-value" id="sleepValue">5</span>
+                        </div>
+                        <input type="range" id="sleepSlider" min="0" max="10" value="5" class="custom-slider"
+                            oninput="document.getElementById('sleepValue').innerText = this.value">
+                        <div class="slider-labels"><span>Poor</span><span>Great</span></div>
+                    </div>
+                </div>
+
+                <div class="checkin-tags-section">
+                    <h3>What's impacting you?</h3>
+                    <div class="tags-container" id="checkinTags">
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Work/School</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Family</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Relationships</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Health</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Sleep</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Finances</div>
+                        <div class="tag-chip" onclick="toggleCheckinTag(this)">Future</div>
+                    </div>
+                </div>
+
+                <div class="journal-input">
+                    <h3>What's on your mind?</h3>
+                    <textarea id="journalEntry" placeholder="Briefly share your thoughts..."></textarea>
+                </div>
+
+                <button class="submit-btn" onclick="submitCheckinModal()">Complete Check-in</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Breathing Modal -->
+    <div id="breathingModal" class="modal">
+        <div class="modal-content text-center">
+            <div class="modal-header">
+                <h2><i class="fa-solid fa-wind"></i> 4-7-8 Breathing</h2>
+                <button class="close-modal" onclick="closeBreathingModal()">&times;</button>
+            </div>
+            <div class="modal-body breathing-body">
+                <div class="breathing-circle-modal" id="modalBreathCircle"></div>
+                <h3 id="modalBreathText" class="breathing-text">Ready?</h3>
+                <p class="breathing-instruction">Follow the rhythm to calm your mind.</p>
+                <button class="close-modal-btn" onclick="closeBreathingModal()">End Session</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI Settings Modal -->
+    <div class="modal" id="settingsModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h2 style="font-size: 1.5rem; font-weight: 600;">Settings</h2>
+                <button class="close-modal"
+                    style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="theme-toggle-container">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-moon"></i>
+                    <span style="font-weight: 500;">Dark Mode</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary);">Manage your interface
+                preferences.</p>
+        </div>
+    </div>
+
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard"><i class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item active">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <div class="fab-container">
+            <div class="fab">
+                <i class="fa-solid fa-face-smile"></i>
+            </div>
+        </div>
+
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Quick Relief Overlay -->
+    <div class="quick-relief-overlay" id="quickReliefOverlay">
+        <div class="overlay-content">
+            <h2 class="overlay-title">Quick Relief</h2>
+            <div class="relief-buttons-stack">
+                <button class="relief-btn" onclick="triggerRelief('breath')">
+                    <div class="relief-icon"><i class="fa-solid fa-wind"></i></div>
+                    <span>Take a breath</span>
+                </button>
+                <button class="relief-btn" onclick="triggerRelief('thinking')">
+                    <div class="relief-icon"><i class="fa-solid fa-lightbulb"></i></div>
+                    <span>Shift your thinking</span>
+                </button>
+                <button class="relief-btn" onclick="triggerRelief('grounding')">
+                    <div class="relief-icon"><i class="fa-solid fa-seedling"></i></div>
+                    <span>Ground yourself</span>
+                </button>
+                <button class="relief-btn" onclick="triggerRelief('step')">
+                    <div class="relief-icon"><i class="fa-solid fa-shoe-prints"></i></div>
+                    <span>Take a small step</span>
+                </button>
+                <button class="relief-btn" onclick="triggerRelief('help')">
+                    <div class="relief-icon"><i class="fa-solid fa-phone"></i></div>
+                    <span>Get help</span>
+                </button>
+            </div>
+            <button class="close-overlay-btn" onclick="toggleQuickRelief()">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+    </div>
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Focus Prompt Notification -->
+    <div id="focusPrompt" class="focus-prompt">
+        <i class="fa-solid fa-star"></i>
+        <span>Focus set! Let's make today meaningful.</span>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="goals-logic.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        // Emergency fallback if script.js fails to load or define functions
+        window.openCheckinModal = window.openCheckinModal || function () {
+            const m = document.getElementById('checkinModal');
+            if (m) { m.classList.add('active'); m.style.display = 'flex'; }
+        };
+        window.closeCheckinModal = window.closeCheckinModal || function () {
+            const m = document.getElementById('checkinModal');
+            if (m) { m.classList.remove('active'); m.style.display = 'none'; }
+        };
+    </script>
+
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Update Date
+            const d = new Date();
+            const dateStr = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+            const dateEl = document.getElementById('currentDateDisplay');
+            if (dateEl) dateEl.innerText = dateStr;
+
+            // Sync Header Streak with main Streak (after delay to let main script load)
+            setTimeout(() => {
+                const mainStreak = document.getElementById('streakCount');
+                const headerStreak = document.getElementById('streakCountHeader');
+                if (mainStreak && headerStreak) {
+                    headerStreak.innerText = mainStreak.innerText;
+
+                    // Observer to keep them synced
+                    const observer = new MutationObserver(() => {
+                        headerStreak.innerText = mainStreak.innerText;
+                    });
+                    observer.observe(mainStreak, { childList: true, characterData: true, subtree: true });
+                }
+
+                // Fix Level Display if Script overwrote it
+                const levelBadge = document.getElementById('userLevelBadge');
+                if (levelBadge && levelBadge.innerHTML.includes('Level')) {
+                    // Extract number
+                    const text = levelBadge.innerText;
+                    const num = text.replace(/\D/g, '');
+                    levelBadge.innerHTML = num;
+                    // Ensure the ring animation is set based on level (demo calculation)
+                    // limit to 100 for now
+                    const pct = Math.min(100, (parseInt(num) || 1) * 10);
+                    const circle = document.querySelector('.progress-ring-circle');
+                    if (circle) {
+                        const radius = circle.r.baseVal.value;
+                        const circumference = radius * 2 * Math.PI;
+                        const offset = circumference - (pct / 100) * circumference;
+                        circle.style.strokeDashoffset = offset;
+                    }
+                }
+            }, 1500);
+        });
+    </script>
+</body>
+
+</html>

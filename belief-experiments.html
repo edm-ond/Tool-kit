@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Belief Experiments - Mindcare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #00897B;
+            --primary-light: #4DD0E1;
+            --primary-dark: #00695C;
+            --accent-color: #FF7043;
+            --bg-color: #F5F7FA;
+            --text-dark: #37474F;
+            --text-light: #78909C;
+            --white: #FFFFFF;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg-color);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        /* Header Styles */
+        .app-header {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: var(--white);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: var(--primary-color);
+            padding: 0 20px 10px;
+            position: sticky;
+            top: 80px;
+            /* Adjust based on header height */
+            z-index: 99;
+        }
+
+        .tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 4px;
+        }
+
+        .tab {
+            flex: 1;
+            text-align: center;
+            padding: 10px;
+            color: rgba(255, 255, 255, 0.7);
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+        }
+
+        .tab.active {
+            background: var(--white);
+            color: var(--primary-color);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            font-weight: 600;
+        }
+
+        /* List Styles */
+        .experiment-list {
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .date-header {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+            margin-top: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .experiment-item {
+            background: var(--white);
+            padding: 20px;
+            margin-bottom: 16px;
+            border-radius: 16px;
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            cursor: pointer;
+        }
+
+        .experiment-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .item-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(77, 208, 225, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-light);
+            flex-shrink: 0;
+        }
+
+        .item-content {
+            flex: 1;
+        }
+
+        .item-content h4 {
+            margin: 0 0 6px 0;
+            color: var(--text-dark);
+            font-size: 1rem;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .item-content p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            line-height: 1.4;
+        }
+
+        /* FAB for Add */
+        .fab-add {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #29B6F6, #0288D1);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 8px 20px rgba(41, 182, 246, 0.4);
+            border: none;
+            cursor: pointer;
+            z-index: 1000;
+            transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .fab-add:hover {
+            transform: scale(1.1);
+        }
+
+        .fab-add:active {
+            transform: scale(0.95);
+        }
+
+        /* Stepper */
+        .stepper {
+            background: var(--primary-color);
+            padding: 20px 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .stepper-line {
+            position: absolute;
+            top: 35px;
+            left: 50px;
+            right: 50px;
+            height: 2px;
+            background: rgba(255, 255, 255, 0.3);
+            z-index: 0;
+        }
+
+        .step {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            /* Distribute space */
+        }
+
+        .step-circle {
+            width: 34px;
+            height: 34px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .step-circle.inactive {
+            background: rgba(255, 255, 255, 0.2);
+            color: rgba(255, 255, 255, 0.8);
+            box-shadow: none;
+        }
+
+        .step-label {
+            color: var(--white);
+            font-size: 0.75rem;
+            text-align: center;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        /* Views */
+        .view-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        .view-section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Wizard Content */
+        .wizard-content {
+            max-width: 600px;
+            margin: 0 auto;
+            padding-bottom: 40px;
+        }
+
+        /* Step 1: Area Grid */
+        .step-title {
+            text-align: center;
+            color: var(--text-dark);
+            margin: 30px 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .area-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .area-option {
+            background: var(--white);
+            padding: 30px 15px;
+            text-align: center;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.2s ease;
+        }
+
+        .area-option:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .area-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            transition: transform 0.2s ease;
+        }
+
+        .area-option:hover .area-icon {
+            transform: scale(1.1);
+        }
+
+        /* Step 2: Inputs */
+        .input-wrapper {
+            padding: 0 20px;
+        }
+
+        .input-group {
+            margin-bottom: 24px;
+        }
+
+        .input-label {
+            display: block;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .main-input {
+            width: 100%;
+            padding: 16px;
+            border: 2px solid #E0E0E0;
+            border-radius: 12px;
+            font-size: 1rem;
+            outline: none;
+            color: var(--text-dark);
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            background: #FAFAFA;
+        }
+
+        .main-input:focus {
+            border-color: var(--primary-light);
+            background: var(--white);
+            box-shadow: 0 0 0 4px rgba(77, 208, 225, 0.1);
+        }
+
+        /* Step 3: Summary & Date */
+        .summary-card {
+            background: linear-gradient(135deg, #42A5F5, #1E88E5);
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            color: white;
+            box-shadow: var(--shadow-md);
+            margin: 0 20px;
+        }
+
+        .summary-icon-large {
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: rgba(255, 255, 255, 0.3);
+            margin: 20px 40px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #29B6F6, #039BE5);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 18px;
+            border-radius: 14px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: var(--shadow-md);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(3, 155, 229, 0.4);
+        }
+
+        .reminder-box {
+            background: #E3F2FD;
+            border-radius: 10px;
+            padding: 15px;
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: #1565C0;
+            align-items: flex-start;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            animation: fadeIn 0.2s ease;
+        }
+
+        .custom-modal {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 380px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            animation: slideUp 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            margin-bottom: 15px;
+        }
+
+        .modal-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 10px;
+            width: 100%;
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 400px) {
+            .stepper {
+                padding: 15px 15px 30px;
+            }
+
+            .step-label {
+                font-size: 0.7rem;
+            }
+
+            .header-title {
+                font-size: 1.1rem;
+            }
+
+            .area-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- DASHBOARD VIEW -->
+    <div id="dashboardView" class="view-section active">
+        <header class="app-header">
+            <button class="icon-btn" onclick="window.location.href='index.html'"><i
+                    class="fa-solid fa-arrow-left"></i></button>
+            <div class="header-title">Belief Experiments</div>
+            <button class="icon-btn" onclick="startNewExperiment()"><i class="fa-solid fa-plus"></i></button>
+        </header>
+
+        <div class="tabs-container">
+            <div class="tabs">
+                <div id="tab-upcoming" class="tab active" onclick="switchTab('upcoming')">Upcoming</div>
+                <div id="tab-completed" class="tab" onclick="switchTab('completed')">Completed</div>
+            </div>
+        </div>
+
+        <div class="experiment-list" id="experimentListContainer">
+            <!-- Items injected here -->
+        </div>
+
+        <button class="fab-add" onclick="startNewExperiment()"><i class="fa-solid fa-plus"></i></button>
+    </div>
+
+    <!-- WIZARD VIEW -->
+    <div id="wizardView" class="view-section">
+        <header class="app-header">
+            <button class="icon-btn" onclick="cancelWizard()"><i class="fa-solid fa-xmark"></i></button>
+            <div class="header-title">New Experiment</div>
+            <div style="width: 40px;"></div> <!-- Spacer -->
+        </header>
+
+        <div class="stepper">
+            <div class="stepper-line"></div>
+            <div class="step">
+                <div class="step-circle active" id="step1Circle">1</div>
+                <div class="step-label">Choose<br>Area</div>
+            </div>
+            <div class="step">
+                <div class="step-circle inactive" id="step2Circle">2</div>
+                <div class="step-label">Setup<br>Experiment</div>
+            </div>
+            <div class="step">
+                <div class="step-circle inactive" id="step3Circle">3</div>
+                <div class="step-label">Select<br>Date</div>
+            </div>
+        </div>
+
+        <div class="wizard-content">
+            <!-- Step 1: Area -->
+            <div id="step1Content">
+                <h3 class="step-title">Which area connects to this belief?</h3>
+                <div class="area-grid">
+                    <div class="area-option" onclick="selectArea('School', 'fa-book-open')">
+                        <i class="fa-solid fa-book-open area-icon" style="color: #29B6F6;"></i>
+                        <div style="color: #455A64; font-weight: 600;">School</div>
+                    </div>
+                    <div class="area-option" onclick="selectArea('Work', 'fa-briefcase')">
+                        <i class="fa-solid fa-briefcase area-icon" style="color: #FFA726;"></i>
+                        <div style="color: #455A64; font-weight: 600;">Work</div>
+                    </div>
+                    <div class="area-option" onclick="selectArea('Social', 'fa-comments')">
+                        <i class="fa-solid fa-comments area-icon" style="color: #EF5350;"></i>
+                        <div style="color: #455A64; font-weight: 600;">Social</div>
+                    </div>
+                    <div class="area-option" onclick="selectArea('Personal', 'fa-user')">
+                        <i class="fa-solid fa-user area-icon" style="color: #66BB6A;"></i>
+                        <div style="color: #455A64; font-weight: 600;">Personal</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Setup -->
+            <div id="step2Content" style="display: none;">
+                <h3 class="step-title">Define the experiment</h3>
+                <div class="input-wrapper">
+                    <div class="input-group">
+                        <label class="input-label">The Experiment (Action)</label>
+                        <input type="text" id="experimentInput" class="main-input"
+                            placeholder="e.g. Raise my hand in class">
+                        <div style="font-size: 0.8rem; color: #90A4AE; margin-top: 5px;">What will you do?</div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">The Prediction (Fear)</label>
+                        <input type="text" id="predictionInput" class="main-input"
+                            placeholder="e.g. Everyone will laugh">
+                        <div style="font-size: 0.8rem; color: #90A4AE; margin-top: 5px;">What do you fear will happen?
+                        </div>
+                    </div>
+
+                    <button class="submit-btn" onclick="goToStep3()">Next <i
+                            class="fa-solid fa-arrow-right"></i></button>
+                </div>
+            </div>
+
+            <!-- Step 3: Date -->
+            <div id="step3Content" style="display: none;">
+                <h3 class="step-title">Schedule it</h3>
+
+                <div class="summary-card">
+                    <div class="summary-icon-large" id="summaryIcon"><i class="fa-solid fa-question"></i></div>
+
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">EXPERIMENT</div>
+                    <div style="font-size: 1.2rem; font-weight: 600; line-height: 1.3;" id="summaryExperiment">--</div>
+
+                    <div class="summary-divider"></div>
+
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-bottom: 5px;">PREDICTION</div>
+                    <div style="font-size: 1.2rem; font-weight: 600; line-height: 1.3;" id="summaryPrediction">--</div>
+                </div>
+
+                <div class="input-wrapper" style="margin-top: 30px;">
+                    <label class="input-label">Target Completion Date</label>
+                    <input type="date" id="dateInput" class="main-input" style="background: white;">
+
+                    <div class="reminder-box">
+                        <i class="fa-solid fa-bell" style="font-size: 1.1rem; margin-top: 2px;"></i>
+                        <div>You'll get a reminder before this date to check in on how it went.</div>
+                    </div>
+
+                    <button class="submit-btn" onclick="saveExperiment()">
+                        <i class="fa-solid fa-check"></i> Save Experiment
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="successModal">
+        <div class="custom-modal">
+            <div
+                style="background: #E0F2F1; width: 80px; height: 80px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                <i class="fa-solid fa-check" style="color: #00897B; font-size: 2.5rem;"></i>
+            </div>
+            <div class="modal-title">Experiment Saved!</div>
+            <div style="color: #546E7A; line-height: 1.5; margin-bottom: 25px;">
+                Good luck! Come back after the date to record what really happened.
+            </div>
+            <button class="modal-btn" onclick="closeModal()">Got it</button>
+        </div>
+    </div>
+
+    <script>
+        // State
+        let experiments = JSON.parse(localStorage.getItem('beliefExperiments_v2')) || [];
+        let currentDraft = { area: '', icon: '', experiment: '', prediction: '' };
+        let currentTab = 'upcoming';
+
+        // Initialization
+        renderDashboard();
+
+        // Navigation functions
+        function startNewExperiment() {
+            currentDraft = { area: '', icon: '', experiment: '', prediction: '' };
+            // Reset wizard UI
+            document.getElementById('experimentInput').value = '';
+            document.getElementById('predictionInput').value = '';
+            document.getElementById('dateInput').value = new Date().toISOString().split('T')[0];
+
+            showView('wizardView');
+            showStep(1);
+        }
+
+        function cancelWizard() {
+            showView('dashboardView');
+        }
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            document.getElementById(viewId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        function showStep(stepNum) {
+            // Hide all steps
+            document.getElementById('step1Content').style.display = 'none';
+            document.getElementById('step2Content').style.display = 'none';
+            document.getElementById('step3Content').style.display = 'none';
+
+            // Reset circles
+            document.getElementById('step1Circle').className = `step-circle ${stepNum >= 1 ? 'active' : 'inactive'}`;
+            document.getElementById('step2Circle').className = `step-circle ${stepNum >= 2 ? 'active' : 'inactive'}`;
+            document.getElementById('step3Circle').className = `step-circle ${stepNum >= 3 ? 'active' : 'inactive'}`;
+
+            // Show current
+            document.getElementById(`step${stepNum}Content`).style.display = 'block';
+
+            // Content updates for circles
+            document.getElementById('step1Circle').innerHTML = stepNum > 1 ? '<i class="fa-solid fa-check"></i>' : '1';
+            document.getElementById('step2Circle').innerHTML = stepNum > 2 ? '<i class="fa-solid fa-check"></i>' : '2';
+
+            if (stepNum === 3) {
+                // Populate summary
+                document.getElementById('summaryExperiment').innerText = currentDraft.experiment;
+                document.getElementById('summaryPrediction').innerText = currentDraft.prediction;
+                document.getElementById('summaryIcon').innerHTML = `<i class="fa-solid ${currentDraft.icon}"></i>`;
+            }
+        }
+
+        // Wizard Logic
+        function selectArea(area, icon) {
+            currentDraft.area = area;
+            currentDraft.icon = icon;
+            goToStep2();
+        }
+
+        function goToStep2() {
+            showStep(2);
+        }
+
+        function goToStep3() {
+            const exp = document.getElementById('experimentInput').value.trim();
+            const pred = document.getElementById('predictionInput').value.trim();
+
+            if (!exp || !pred) {
+                alert('Please fill in both the experiment and prediction fields.');
+                return;
+            }
+
+            currentDraft.experiment = exp;
+            currentDraft.prediction = pred;
+            showStep(3);
+        }
+
+        function saveExperiment() {
+            const date = document.getElementById('dateInput').value;
+            if (!date) {
+                alert('Please select a target date.');
+                return;
+            }
+
+            const newExp = {
+                id: Date.now(),
+                ...currentDraft,
+                targetDate: date,
+                status: 'upcoming'
+            };
+
+            experiments.push(newExp);
+            localStorage.setItem('beliefExperiments_v2', JSON.stringify(experiments));
+
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            renderDashboard();
+            showView('dashboardView');
+        }
+
+        // Dashboard Logic
+        function switchTab(tab) {
+            currentTab = tab;
+            document.getElementById('tab-upcoming').classList.toggle('active', tab === 'upcoming');
+            document.getElementById('tab-completed').classList.toggle('active', tab === 'completed');
+            renderDashboard();
+        }
+
+        function renderDashboard() {
+            const container = document.getElementById('experimentListContainer');
+            const filtered = experiments.filter(e => currentTab === 'upcoming' ? e.status === 'upcoming' : e.status === 'completed');
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align:center; padding: 60px 20px; color: #90A4AE;">
+                        <i class="fa-solid fa-clipboard-list" style="font-size: 3rem; margin-bottom: 20px; opacity: 0.5;"></i>
+                        <p>No ${currentTab} experiments found.</p>
+                        ${currentTab === 'upcoming' ? '<p style="font-size:0.9rem;">Start a new one to challenge your beliefs!</p>' : ''}
+                    </div>`;
+                return;
+            }
+
+            // Group by date (simple sort for now)
+            filtered.sort((a, b) => new Date(a.targetDate) - new Date(b.targetDate));
+
+            let html = '';
+
+            filtered.forEach(item => {
+                const dateStr = new Date(item.targetDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+                html += `
+                    <div class="experiment-item" onclick="viewExperiment(${item.id})">
+                        <div class="item-icon"><i class="fa-solid ${item.icon || 'fa-star'}"></i></div>
+                        <div class="item-content">
+                            <h4>${item.experiment}</h4>
+                            <p><i class="fa-regular fa-clock" style="font-size: 0.8rem; margin-right: 5px;"></i> ${dateStr} &bull; Prediction: ${truncate(item.prediction, 30)}</p>
+                        </div>
+                        <div style="display: flex; align-items: center; justify-self: end; color: #B0BEC5;">
+                            <i class="fa-solid fa-chevron-right"></i>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function truncate(str, n) {
+            return (str.length > n) ? str.substr(0, n - 1) + '&hellip;' : str;
+        }
+
+        function viewExperiment(id) {
+            const exp = experiments.find(e => e.id === id);
+            if (exp) {
+                // Check if we are in completed or upcoming to show different actions?
+                // For now, simple alert.
+                alert(`Experiment: ${exp.experiment}\nPrediction: ${exp.prediction}\nTarget Date: ${exp.targetDate}`);
+            }
+        }
+
+    </script>
+</body>
+
+</html>

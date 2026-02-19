@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Page-specific refinements */
+        .goals-header {
+            padding: 50px 20px 30px;
+            border-radius: 0 0 40px 40px;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, #7C3AED 0%, #4F46E5 100%);
+            /* Deeper Lavender/Indigo */
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(79, 70, 229, 0.2);
+        }
+
+        .progress-overview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            background: white;
+            padding: 25px;
+            border-radius: 24px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            gap: 15px;
+        }
+
+        .overview-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 10px;
+            background: #F8FAFC;
+            border-radius: 16px;
+        }
+
+        .overview-value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #7C3AED;
+            margin-bottom: 5px;
+        }
+
+        .overview-label {
+            font-size: 0.8rem;
+            font-weight: 500;
+            color: #64748b;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px 100px;
+        }
+
+        .goal-list-container {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            margin-bottom: 30px;
+            min-height: 100px;
+        }
+
+        .guide-section {
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 30px;
+            border: 1px solid #bae6fd;
+        }
+
+        .guide-section h2 {
+            font-size: 1.2rem;
+            color: #0369a1;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .guide-card {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            background: white;
+            padding: 15px;
+            border-radius: 16px;
+            box-shadow: 0 2px 8px rgba(3, 105, 161, 0.05);
+        }
+
+        .guide-card i {
+            font-size: 1.5rem;
+            color: #0ea5e9;
+        }
+
+        .guide-card h4 {
+            margin: 0 0 5px;
+            color: #0c4a6e;
+        }
+
+        .guide-card p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .empty-state {
+            padding: 60px 40px;
+            text-align: center;
+            color: #94a3b8;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="goals-wrapper">
+        <header class="goals-header">
+            <div style="max-width: 800px; margin: 0 auto; width: 100%;">
+                <div class="header-top"
+                    style="display: flex; justify-content: space-between; align-items: center; position: relative; margin-bottom: 30px;">
+                    <a href="index.html" class="home-btn" title="Back to Home"
+                        style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none;">
+                        <i class="fa-solid fa-house"></i>
+                    </a>
+                    <h1 style="font-size: 1.5rem; font-weight: 600; margin: 0;">My Progress</h1>
+                    <button class="add-btn" onclick="window.location.href='new-goal.html'" title="Add New Goal"
+                        style="background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center;">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="tabs"
+                    style="display: flex; gap: 10px; background: rgba(255,255,255,0.1); padding: 5px; border-radius: 15px;">
+                    <div class="tab active" onclick="switchTab('active')"
+                        style="flex: 1; padding: 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-align: center; border-radius: 12px; transition: all 0.3s; color: #4F46E5;">
+                        Active Goals</div>
+                    <div class="tab" onclick="switchTab('completed')"
+                        style="flex: 1; padding: 12px; font-size: 0.9rem; font-weight: 600; cursor: pointer; text-align: center; border-radius: 12px; transition: all 0.3s;">
+                        Completed</div>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-container">
+            <!-- New Feature: Progress Overview -->
+            <div class="progress-overview">
+                <div class="overview-item">
+                    <span class="overview-value">0</span>
+                    <span class="overview-label">Active</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-value">0</span>
+                    <span class="overview-label">Completed</span>
+                </div>
+                <div class="overview-item">
+                    <span class="overview-value">0%</span>
+                    <span class="overview-label">Success Rate</span>
+                </div>
+            </div>
+            <div class="goal-list-container" id="goalListContainer">
+                <div class="empty-state">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <p>You haven't set any goals yet. Start small!</p>
+                </div>
+            </div>
+
+            <section class="guide-section">
+                <h2><i class="fa-solid fa-lightbulb"></i> Goal Setting Guide</h2>
+                <div class="guide-card">
+                    <i class="fa-solid fa-check-circle"></i>
+                    <div>
+                        <h4>Keep them SMART</h4>
+                        <p>Specific, Measurable, Achievable, Relevant, and Time-bound goals are easier to accomplish.
+                        </p>
+                    </div>
+                </div>
+                <div class="guide-card">
+                    <i class="fa-solid fa-stairs"></i>
+                    <div>
+                        <h4>Break it down</h4>
+                        <p>Large goals can be overwhelming. Split them into smaller, manageable steps.</p>
+                    </div>
+                </div>
+                <div class="guide-card">
+                    <i class="fa-solid fa-heart"></i>
+                    <div>
+                        <h4>Be kind to yourself</h4>
+                        <p>If you miss a target, don't give up. Adjust your plan and keep moving forward.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <a href="goals.html" class="nav-item active">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <script type="module" src="goals-logic.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script>
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => {
+                t.classList.remove('active');
+                t.style.background = 'rgba(255, 255, 255, 0.1)';
+                t.style.color = 'rgba(255, 255, 255, 0.8)';
+                t.style.boxShadow = 'none';
+            });
+
+            const activeTab = event.currentTarget;
+            activeTab.classList.add('active');
+            activeTab.style.background = 'white';
+            activeTab.style.color = '#8F84D8';
+            activeTab.style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+
+            if (window.renderGoalsByTab) window.renderGoalsByTab(tab);
+        }
+
+        // Initial tab style
+        document.querySelector('.tab.active').style.background = 'white';
+        document.querySelector('.tab.active').style.color = '#8F84D8';
+        document.querySelector('.tab.active').style.boxShadow = '0 4px 10px rgba(0, 0, 0, 0.1)';
+    </script>
+</body>
+
+</html>

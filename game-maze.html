@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Maze - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .game-container {
+            max-width: 600px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        #maze {
+            background: #fff;
+            margin: 20px auto;
+            border: 5px solid var(--periwinkle);
+            border-radius: 8px;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .controls {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(3, 60px);
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .control-btn {
+            width: 60px;
+            height: 60px;
+            background: var(--pale-lavender);
+            border: none;
+            border-radius: 12px;
+            color: var(--periwinkle);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 style="color: white;">Mindful Maze</h1>
+                    <p class="subtext">Find your way through the paths. Focus is key.</p>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <a href="games.html" class="back-link" style="display: none;"><i class="fa-solid fa-arrow-left"></i>
+                    Back to Games</a>
+
+                <canvas id="maze" width="400" height="400"></canvas>
+
+                <div class="controls">
+                    <div></div>
+                    <button class="control-btn" onclick="move(0, -1)"><i class="fa-solid fa-chevron-up"></i></button>
+                    <div></div>
+                    <button class="control-btn" onclick="move(-1, 0)"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button class="control-btn" onclick="resetMaze()"><i class="fa-solid fa-rotate-right"></i></button>
+                    <button class="control-btn" onclick="move(1, 0)"><i class="fa-solid fa-chevron-right"></i></button>
+                    <div></div>
+                    <button class="control-btn" onclick="move(0, 1)"><i class="fa-solid fa-chevron-down"></i></button>
+                    <div></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        const canvas = document.getElementById('maze');
+        const ctx = canvas.getContext('2d');
+        const size = 15;
+        const rows = 21;
+        const cols = 21;
+        let grid = [];
+        let player = { x: 1, y: 1 };
+        let goal = { x: 19, y: 19 };
+
+        function generateBoard() {
+            grid = Array.from({ length: rows }, () => Array(cols).fill(1));
+            function carve(r, c) {
+                grid[r][c] = 0;
+                const dirs = [[0, 2], [0, -2], [2, 0], [-2, 0]].sort(() => Math.random() - 0.5);
+                dirs.forEach(([dr, dc]) => {
+                    const nr = r + dr, nc = c + dc;
+                    if (nr > 0 && nr < rows && nc > 0 && nc < cols && grid[nr][nc] === 1) {
+                        grid[r + dr / 2][c + dc / 2] = 0;
+                        carve(nr, nc);
+                    }
+                });
+            }
+            carve(1, 1);
+            grid[19][19] = 0;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const w = canvas.width / cols;
+            const h = canvas.height / rows;
+
+            for (let r = 0; r < rows; r++) {
+                for (let c = 0; c < cols; c++) {
+                    if (grid[r][c] === 1) {
+                        ctx.fillStyle = '#8F84D8';
+                        ctx.fillRect(c * w, r * h, w, h);
+                    }
+                }
+            }
+
+            // Goal
+            ctx.fillStyle = '#48BB78';
+            ctx.beginPath();
+            ctx.arc(goal.x * w + w / 2, goal.y * h + h / 2, w / 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Player
+            ctx.fillStyle = '#F56565';
+            ctx.beginPath();
+            ctx.arc(player.x * w + w / 2, player.y * h + h / 2, w / 2.5, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function move(dx, dy) {
+            const nx = player.x + dx;
+            const ny = player.y + dy;
+            if (grid[ny][nx] === 0) {
+                player.x = nx;
+                player.y = ny;
+                draw();
+                if (player.x === goal.x && player.y === goal.y) {
+                    setTimeout(() => {
+                        alert("Goal reached! Your focus is sharp.");
+                        resetMaze();
+                    }, 100);
+                }
+            }
+        }
+
+        function resetMaze() {
+            player = { x: 1, y: 1 };
+            generateBoard();
+            draw();
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowUp') move(0, -1);
+            if (e.key === 'ArrowDown') move(0, 1);
+            if (e.key === 'ArrowLeft') move(-1, 0);
+            if (e.key === 'ArrowRight') move(1, 0);
+        });
+
+        resetMaze();
+    </script>
+</body>
+
+</html>

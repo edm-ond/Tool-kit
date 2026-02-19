@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Goal - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --header-grad: linear-gradient(135deg, var(--periwinkle) 0%, var(--lavender) 100%);
+        }
+
+        body {
+            background-color: var(--bg-blue);
+            color: var(--slate);
+        }
+
+        .new-goal-wrapper {
+            max-width: 800px;
+            margin: 0 auto;
+            padding-bottom: 100px;
+        }
+
+        .header {
+            background: var(--header-grad);
+            padding: 50px 25px 30px;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-radius: 0 0 30px 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .header i {
+            font-size: 1.4rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .header i:hover {
+            transform: scale(1.1);
+        }
+
+        .header h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 0 20px;
+        }
+
+        .section-container {
+            background: white;
+            border-radius: 24px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(143, 132, 216, 0.1);
+        }
+
+        .section-title {
+            color: var(--periwinkle);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            color: #64748b;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .textarea-wrapper {
+            position: relative;
+        }
+
+        textarea {
+            width: 100%;
+            height: 160px;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1rem;
+            resize: none;
+            outline: none;
+            background: #f8fafc;
+            transition: all 0.3s;
+        }
+
+        textarea:focus {
+            background: white;
+            border-color: var(--periwinkle);
+            box-shadow: 0 0 0 4px rgba(143, 132, 216, 0.1);
+        }
+
+        .char-counter {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 500;
+        }
+
+        .review-list {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 12px;
+        }
+
+        .review-list li {
+            font-size: 0.9rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 10px 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .review-list li::before {
+            content: "✓";
+            color: var(--periwinkle);
+            font-weight: 800;
+        }
+
+        .date-picker-container {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .date-picker-container:hover {
+            border-color: var(--periwinkle);
+            background: white;
+        }
+
+        .date-picker-container span {
+            color: #64748b;
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .date-picker-container i {
+            color: var(--periwinkle);
+            font-size: 1.3rem;
+        }
+
+        .reminder-box {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            color: #64748b;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            background: rgba(143, 132, 216, 0.05);
+            padding: 15px;
+            border-radius: 16px;
+        }
+
+        .reminder-box i {
+            font-size: 1.2rem;
+            color: var(--periwinkle);
+        }
+
+        .footer-actions {
+            margin-top: 10px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .submit-btn {
+            background: var(--header-grad);
+            color: white;
+            border: none;
+            padding: 16px 50px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(143, 132, 216, 0.3);
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(143, 132, 216, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="new-goal-wrapper">
+        <div class="header">
+            <div style="display: flex; gap: 15px; align-items: center;">
+                <i class="fa-solid fa-arrow-left" onclick="history.back()" title="Go Back"></i>
+                <a href="index.html" style="color: white; text-decoration: none;" title="Go Home">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+            </div>
+            <h1>New Goal</h1>
+            <i class="fa-regular fa-circle-question" title="Help"></i>
+        </div>
+
+        <div class="main-content-wrapper" style="width: 100%;">
+            <div class="content">
+                <div class="form-section card"
+                    style="background: white; border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); margin-bottom: 30px;">
+                    <h2 class="section-title">Define Your Goal</h2>
+                    <p class="section-subtitle">What would you like to work on? Think of one small step you can take.
+                    </p>
+
+                    <div class="textarea-wrapper">
+                        <textarea id="goalInput" placeholder="e.g., Practice mindfulness for 5 minutes every morning..."
+                            maxlength="400" oninput="updateCounter()"
+                            style="border: 2px solid #edf2f7; background: #f8fafc; transition: all 0.3s;"></textarea>
+                        <div class="char-counter" id="charCounter">0/400</div>
+                    </div>
+
+                    <div class="review-section"
+                        style="background: #fdf2f8; padding: 20px; border-radius: 16px; border: 1px dashed #f9a8d4;">
+                        <p class="review-title" style="color: #be185d; margin-bottom: 10px;">Before you submit, check
+                            if:</p>
+                        <ul class="review-list">
+                            <li><i class="fa-solid fa-check" style="color: #be185d; margin-right: 8px;"></i> It's
+                                realistic and specific</li>
+                            <li><i class="fa-solid fa-check" style="color: #be185d; margin-right: 8px;"></i> It's not
+                                too overwhelming</li>
+                            <li><i class="fa-solid fa-check" style="color: #be185d; margin-right: 8px;"></i> It avoids
+                                the 'all or nothing' trap</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="form-section card"
+                    style="background: white; border-radius: 24px; padding: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+                    <h2 class="schedule-title" style="margin-top: 0;">Schedule it!</h2>
+                    <p class="section-subtitle">When do you want to complete your goal by?</p>
+
+                    <div class="date-picker-container" onclick="document.getElementById('goalDate').showPicker()"
+                        style="background: #f8fafc; border: 2px solid #edf2f7; transition: all 0.3s;">
+                        <span id="dateDisplay">Select Target Date</span>
+                        <i class="fa-regular fa-calendar-days"></i>
+                        <input type="date" id="goalDate" style="position: absolute; opacity: 0; pointer-events: none;"
+                            onchange="updateDateDisplay(this)">
+                    </div>
+
+                    <div class="reminder-box"
+                        style="margin-top: 25px; background: #eff6ff; padding: 15px; border-radius: 12px; border-left: 4px solid #3b82f6;">
+                        <i class="fa-solid fa-info-circle" style="color: #3b82f6;"></i>
+                        <p style="color: #1e40af; font-size: 0.85rem;">You'll receive reminders on this device 3 days
+                            before and on the deadline day.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-actions">
+                <button class="submit-btn" onclick="saveGoal()"
+                    style="background: var(--header-grad); box-shadow: 0 10px 20px rgba(143, 132, 216, 0.3);">
+                    Create Goal <i class="fa-solid fa-check"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <a href="goals.html" class="nav-item active">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <!-- Modals -->
+    <div id="successModal" class="coping-modal" style="align-items: center;">
+        <div class="coping-modal-content" style="border-radius: 24px; text-align: center; padding: 40px;">
+            <i class="fa-solid fa-circle-check"
+                style="font-size: 3.5rem; color: var(--periwinkle); margin-bottom: 20px;"></i>
+            <h2 style="color: var(--slate); margin-bottom: 15px;">Goal Created!</h2>
+            <p style="color: #64748b; margin-bottom: 25px; line-height: 1.6;">Excellent! You've taken the first step.
+                Remember to break your goal into smaller, manageable actions.</p>
+            <button onclick="goToGoals()" class="submit-btn" style="width: 100%;">Got it!</button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        function updateCounter() {
+            const input = document.getElementById('goalInput');
+            const counter = document.getElementById('charCounter');
+            counter.innerText = `${input.value.length}/400`;
+        }
+
+        function updateDateDisplay(el) {
+            if (el.value) {
+                const date = new Date(el.value);
+                document.getElementById('dateDisplay').innerText = date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+                document.getElementById('dateDisplay').style.color = '#334155';
+            }
+        }
+
+        async function saveGoal() {
+            const input = document.getElementById('goalInput').value.trim();
+            const date = document.getElementById('goalDate').value;
+
+            if (!input) {
+                alert('Please define your goal first.');
+                return;
+            }
+            if (!date) {
+                alert('Please select a target date.');
+                return;
+            }
+
+            // Fire generic success for now if logic not bound
+            document.getElementById('successModal').classList.add('active');
+        }
+
+        function goToGoals() {
+            window.location.href = 'goals.html';
+        }
+    </script>
+</body>
+
+</html>

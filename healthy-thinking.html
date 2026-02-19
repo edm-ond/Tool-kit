@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthy Thinking - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Refurbished Healthy Thinking Page Styles */
+        :root {
+            --primary-bg: #E8EEF5;
+            /* Matches screenshot background */
+            --header-text: #5A6987;
+            /* Slate color */
+            --card-purple: #7D72C0;
+            --card-blue: #7BA1D9;
+        }
+
+        body {
+            background-color: var(--primary-bg);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            padding-bottom: 80px;
+            /* Space for bottom nav */
+        }
+
+        .thinking-hub {
+            padding: 20px;
+            max-width: 600px;
+            /* Mobile-first width */
+            margin: 0 auto;
+        }
+
+        .header-nav {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin-bottom: 30px;
+            margin-top: 10px;
+        }
+
+        .back-link {
+            position: absolute;
+            left: 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+            color: #7d72c0;
+            /* Periwinkle */
+            font-weight: 600;
+            font-size: 1rem;
+            transition: opacity 0.3s;
+        }
+
+        .back-link:hover {
+            opacity: 0.8;
+        }
+
+        .home-icon-btn {
+            background: white;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7d72c0;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            font-size: 1.2rem;
+            text-decoration: none;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 2.5rem;
+            color: #5A6987;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .page-title p {
+            color: #64748b;
+            font-size: 1.05rem;
+        }
+
+        .tools-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .tool-card-new {
+            height: 200px;
+            border-radius: 28px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            padding: 0 30px;
+        }
+
+        .tool-card-new:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+
+        .tool-card-bg {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            z-index: 0;
+            transition: transform 0.5s;
+        }
+
+        .tool-card-new:hover .tool-card-bg {
+            transform: scale(1.05);
+        }
+
+        .tool-overlay-gradient {
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+        }
+
+        .tool-content {
+            position: relative;
+            z-index: 2;
+            color: white;
+            text-align: center;
+            /* Centered content for this design */
+            width: 100%;
+        }
+
+        .tool-content h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .tool-content p {
+            font-size: 1rem;
+            line-height: 1.4;
+            opacity: 0.95;
+            max-width: 90%;
+            margin: 0 auto;
+        }
+
+        /* Specific Card Styles */
+        .card-journal .tool-overlay-gradient {
+            background: linear-gradient(135deg, rgba(125, 114, 192, 0.9) 0%, rgba(125, 114, 192, 0.5) 100%);
+        }
+
+        .card-coping .tool-overlay-gradient {
+            background: linear-gradient(135deg, rgba(121, 158, 219, 0.9) 0%, rgba(121, 158, 219, 0.5) 100%);
+        }
+
+        .card-belief .tool-overlay-gradient {
+            background: linear-gradient(135deg, rgba(74, 163, 160, 0.9) 0%, rgba(74, 163, 160, 0.5) 100%);
+        }
+
+        @media (min-width: 768px) {
+            .thinking-hub {
+                max-width: 800px;
+            }
+
+            .tool-card-new {
+                height: 240px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="thinking-hub">
+            <!-- New Header Navigation as requested -->
+            <div class="header-nav">
+                <a href="tools.html" class="back-link">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Tools
+                </a>
+
+                <!-- Centered Home Icon acting as logo/home button -->
+                <a href="index.html" class="home-icon-btn">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+            </div>
+
+            <div class="page-title">
+                <h1>Healthy Thinking</h1>
+                <p>Choose a tool to help manage your anxiety.</p>
+            </div>
+
+            <div class="tools-grid">
+                <!-- Thought Journal -->
+                <div class="tool-card-new card-journal" onclick="window.location.href='thought-journal.html'">
+                    <div class="tool-card-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1517842645767-c639042777db?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="tool-overlay-gradient"></div>
+                    <div class="tool-content">
+                        <h2>Thought Journal</h2>
+                        <p>Untwist your anxious thinking to get perspective and become a more balanced thinker.</p>
+                    </div>
+                </div>
+
+                <!-- Coping Cards -->
+                <div class="tool-card-new card-coping" onclick="window.location.href='coping-cards.html'">
+                    <div class="tool-card-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="tool-overlay-gradient"></div>
+                    <div class="tool-content">
+                        <h2>Coping Cards</h2>
+                        <p>Ease your anxiety in the moment by readjusting your thinking with helpful coping thoughts.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Belief Experiments -->
+                <div class="tool-card-new card-belief" onclick="window.location.href='belief-experiments.html'">
+                    <div class="tool-card-bg"
+                        style="background-image: url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=800&q=80');">
+                    </div>
+                    <div class="tool-overlay-gradient"></div>
+                    <div class="tool-content">
+                        <h2>Belief Experiments</h2>
+                        <p>Test out the beliefs that fuel your anxiety to shut down excessive worry for good.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <div class="fab-container" style="position: relative; top: -20px; z-index: 1001;">
+            <div class="fab"
+                style="width: 65px; height: 65px; background: var(--header-grad); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; box-shadow: 0 8px 15px rgba(143, 132, 216, 0.4); border: 5px solid white; transition: all 0.3s; cursor: pointer;">
+                <i class="fa-solid fa-face-smile"></i>
+            </div>
+        </div>
+
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <!-- AI Assist Widget -->
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+</body>
+
+</html>

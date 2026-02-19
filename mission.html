@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Mission - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        :root {
+            --glass-bg: rgba(255, 255, 255, 0.95);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --navy-deep: #0A3A5E;
+            --accent-glow: hsla(210, 100%, 50%, 0.05);
+            --text-dark: #1e293b;
+            --text-light: #64748b;
+        }
+
+        .main-content {
+            padding: 40px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            min-height: 100vh;
+        }
+
+        /* Hero Section */
+        .mission-hero {
+            position: relative;
+            padding: 60px 40px;
+            background: linear-gradient(120deg, var(--white) 0%, #F4F4FB 100%);
+            border-radius: 32px;
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.05);
+            margin-bottom: 50px;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+            align-items: center;
+            border: 1px solid var(--white);
+            overflow: hidden;
+        }
+
+        .mission-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 200%;
+            background: linear-gradient(to left, rgba(143, 132, 216, 0.1), transparent);
+            transform: rotate(-15deg);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--navy-deep);
+            line-height: 1.1;
+            margin-bottom: 24px;
+            letter-spacing: -1px;
+        }
+
+        .hero-title span {
+            color: var(--periwinkle);
+        }
+
+        .hero-text {
+            font-size: 1.15rem;
+            line-height: 1.7;
+            color: var(--text-dark);
+            margin-bottom: 30px;
+            max-width: 600px;
+            font-weight: 500;
+        }
+
+        .hero-image {
+            position: relative;
+            height: 350px;
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transform: rotate(2deg);
+            transition: transform 0.4s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-image:hover {
+            transform: rotate(0deg) scale(1.02);
+        }
+
+        .hero-icon-large {
+            font-size: 120px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        /* General Info Section (Replaces Stats) */
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.3s ease;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.06);
+        }
+
+        .info-card h3 {
+            font-size: 1.5rem;
+            color: var(--navy-deep);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-card p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Values/Pillars */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--navy-deep);
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .mission-pillars {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .pillar-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 32px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+            border: 1px solid rgba(143, 132, 216, 0.1);
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .pillar-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: var(--periwinkle);
+            opacity: 0.5;
+            transition: opacity 0.3s;
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(143, 132, 216, 0.15);
+        }
+
+        .pillar-card:hover::before {
+            opacity: 1;
+        }
+
+        .pillar-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--pale-lavender);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 2rem;
+            color: var(--periwinkle);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .pillar-card:hover .pillar-icon {
+            transform: scale(1.1) rotate(10deg);
+            background: var(--periwinkle);
+            color: var(--white);
+        }
+
+        .pillar-card h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+        }
+
+        .pillar-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Journey Timeline (New Feature) */
+        .journey-section {
+            background: var(--white);
+            border-radius: 32px;
+            padding: 50px;
+            margin-bottom: 60px;
+            position: relative;
+            box-shadow: var(--soft-shadow);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 4px;
+            background-color: var(--pale-lavender);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -2px;
+            border-radius: 2px;
+        }
+
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            background-color: inherit;
+            width: 50%;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background-color: var(--white);
+            border: 4px solid var(--periwinkle);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .left {
+            left: 0;
+            text-align: right;
+        }
+
+        .right {
+            left: 50%;
+        }
+
+        .right::after {
+            left: -10px;
+        }
+
+        .content {
+            padding: 20px 30px;
+            background-color: var(--pale-lavender);
+            position: relative;
+            border-radius: 16px;
+            transition: transform 0.3s;
+        }
+
+        .content:hover {
+            transform: scale(1.02);
+        }
+
+        .content h4 {
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* CTA Section (New Feature) */
+        .cta-section {
+            background: linear-gradient(135deg, var(--periwinkle) 0%, #7c73e6 100%);
+            border-radius: 32px;
+            padding: 60px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 40px rgba(143, 132, 216, 0.3);
+        }
+
+        .cta-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .cta-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .cta-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .cta-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btn {
+            background: white;
+            color: var(--periwinkle);
+            padding: 16px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            background: #f8f9fa;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .mission-hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-text {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                display: none;
+            }
+
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 900px) {
+            .mission-pillars {
+                grid-template-columns: 1fr;
+            }
+
+            .timeline::after {
+                left: 31px;
+            }
+
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+
+            .timeline-item::after {
+                left: 21px;
+            }
+
+            .left {
+                text-align: left;
+            }
+
+            .right {
+                left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li class="active" data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Refurbished Hero Section -->
+            <div class="mission-hero">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; top: 20px; left: 20px; background: rgba(255,255,255,0.8); border: 1px solid rgba(0,0,0,0.05); color: var(--periwinkle); width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="hero-content">
+                    <h1 class="hero-title">Empowering<br><span>Student Minds</span></h1>
+                    <p class="hero-text">Mindcare is a youth-driven platform dedicated to breaking the stigma around
+                        mental health in universities across Africa. We provide accessible tools, educational resources,
+                        and a safe space for every student to thrive together.</p>
+                    <div style="display: flex; gap: 15px;">
+                        <button onclick="document.getElementById('pillars').scrollIntoView({behavior: 'smooth'})"
+                            style="background: var(--periwinkle); color: white; border: none; padding: 12px 24px; border-radius: 50px; font-weight: 600; cursor: pointer; transition: transform 0.2s;">
+                            Our Values
+                        </button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <i class="fa-solid fa-earth-africa hero-icon-large"></i>
+                </div>
+            </div>
+
+            <!-- General Info Section (Replaces Stats) -->
+            <div class="info-grid">
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-graduation-cap" style="color: var(--periwinkle);"></i> Education First
+                    </h3>
+                    <p>We believe mental well-being is fundamental to academic success. By providing resources on stress
+                        management and mindful focus, we help students navigate university life with clarity and
+                        resilience.</p>
+                </div>
+                <div class="info-card">
+                    <h3><i class="fa-solid fa-heart-pulse" style="color: var(--periwinkle);"></i> Holistic Wellness</h3>
+                    <p>Our platform offers evidence-based tools designed for anxiety relief and community connection,
+                        promoting a holistic approach to health that prioritizes emotional balance alongside academic
+                        goals.</p>
+                </div>
+            </div>
+
+            <!-- Core Values -->
+            <div id="pillars">
+                <h2 class="section-title">Our Core Pillars</h2>
+                <div class="mission-pillars">
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-comments"></i></div>
+                        <h3>Speak Openly</h3>
+                        <p>We believe in breaking the silence. Creating safe, judgment-free zones where authentic
+                            expression is encouraged and celebrated.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-ribbon"></i></div>
+                        <h3>Reduce Stigma</h3>
+                        <p>Changing the narrative through education and empathy. We normalize mental health
+                            conversations to make help-seeking a sign of strength.</p>
+                    </div>
+                    <div class="pillar-card">
+                        <div class="pillar-icon"><i class="fa-solid fa-users-rays"></i></div>
+                        <h3>Build Community</h3>
+                        <p>Fostering a network of peer support. No student should have to navigate their mental health
+                            journey alone.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Timeline (Refurbished) -->
+            <div class="journey-section">
+                <h2 class="section-title" style="margin-bottom: 50px;">Our Journey</h2>
+                <div class="timeline">
+                    <div class="timeline-item left">
+                        <div class="content">
+                            <h4>2025 - Inception</h4>
+                            <p>Mindcare began early last year as a vision to support students, recognizing the urgent
+                                need for accessible mental health resources.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item right">
+                        <div class="content">
+                            <h4>Now</h4>
+                            <p>We are continuously growing, evolving with new features like AI support and expanded
+                                content to serve our community across the continent.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Join the Movement CTA (New Feature) -->
+            <div class="cta-section">
+                <div class="cta-content">
+                    <h2 class="cta-title">Join the Movement</h2>
+                    <p class="cta-text">Be part of the change. Whether you need support or want to support others,
+                        there's a place for you in the Mindcare community.</p>
+                    <button class="cta-btn" onclick="window.location.href='community.html'">
+                        <i class="fa-solid fa-heart"></i> Become an Ambassador
+                    </button>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Progress - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header bg-lake-path">
+                <div class="greeting-container">
+                    <h1 data-i18n="progress_title">Your Progress</h1>
+                    <p class="subtext">A visual history of your journey towards inner peace.</p>
+                </div>
+            </header>
+
+
+            <div class="progress-container">
+                <!-- Summary Stats Row -->
+                <div class="stats-grid">
+                    <div class="stat-card-large">
+                        <div class="stat-icon-wrapper calendar">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 data-i18n="total_checkins">Total Check-ins</h4>
+                            <div class="stat-value" id="totalCheckins">0</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-large">
+                        <div class="stat-icon-wrapper fire">
+                            <i class="fa-solid fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 data-i18n="current_streak">Current Streak</h4>
+                            <div class="stat-value" id="currentStreak">0 Days</div>
+                        </div>
+                    </div>
+                    <div class="stat-card-large">
+                        <div class="stat-icon-wrapper heart">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 data-i18n="average_mood">Average Mood</h4>
+                            <div class="stat-value" id="avgMood">Good</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Main Chart Section -->
+                <div class="chart-section-large">
+                    <div class="card-header-with-action">
+                        <h3 data-i18n="mood_trends"><i class="fa-solid fa-chart-line"></i> Mood Trends</h3>
+                        <div class="chart-controls">
+                            <select id="chartTimeframe" onchange="updateDashboardChart()">
+                                <option value="7">Last 7 Days</option>
+                                <option value="14">Last 14 Days</option>
+                                <option value="30">Last 30 Days</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="chart-container-large">
+                        <canvas id="moodTrendsChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Recent History Logic -->
+                <div class="history-section">
+                    <div class="card-header-with-action">
+                        <h3 data-i18n="checkin_history"><i class="fa-solid fa-clock-rotate-left"></i> Recent Activity
+                        </h3>
+                        <button onclick="exportDataAsPDF()" class="export-btn"><i class="fa-solid fa-file-pdf"></i>
+                            Export Report</button>
+                    </div>
+                    <div class="activity-list-container">
+                        <ul class="activity-list" id="activityList">
+                            <!-- Populated by JS -->
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+    <script type="module">
+        import { dbOps } from './firebase-manager.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Add listeners for specific buttons if needed, otherwise script.js handles init
+
+            // Re-init chart and history list from script.js just in case
+            if (typeof updateDashboardChart === 'function') updateDashboardChart();
+            if (typeof loadJournalHistory === 'function') loadJournalHistory();
+        });
+    </script>
+</body>
+
+</html>

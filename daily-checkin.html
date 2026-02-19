@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Check-in - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #a78bfa 0%, #818cf8 100%);
+            --btn-grad: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+            --bg-light: #f8fafc;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --periwinkle: #8f84d8;
+            --pale-lavender: #f0edff;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            padding: 0;
+            color: var(--text-main);
+            min-height: 100vh;
+        }
+
+        .checkin-container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 0 50px rgba(0, 0, 0, 0.05);
+        }
+
+        .header-section {
+            background: var(--primary-grad);
+            padding: 60px 25px 80px;
+            color: #fff;
+            text-align: center;
+            border-bottom-left-radius: 50% 30px;
+            border-bottom-right-radius: 50% 30px;
+            position: relative;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: absolute;
+            top: 25px;
+            left: 25px;
+            right: 25px;
+        }
+
+        .header-top a,
+        .header-top i {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.4rem;
+            opacity: 0.9;
+            cursor: pointer;
+        }
+
+        .header-section h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            margin-top: 20px;
+        }
+
+        .header-section p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            font-weight: 400;
+        }
+
+        .content-section {
+            padding: 40px 30px;
+            flex-grow: 1;
+            margin-top: -30px;
+            background: #fff;
+            border-top-left-radius: 30px;
+            border-top-right-radius: 30px;
+        }
+
+        .section-title {
+            color: #3b82f6;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        /* Anxiety Rating */
+        .rating-horizontal {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding: 0 5px;
+        }
+
+        .rating-item {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: rgba(255, 255, 255, 0.4);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            padding: 5px;
+        }
+
+        .rating-item.selected {
+            color: #fff;
+            transform: scale(1.3);
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        .rating-item.selected::before {
+            content: '▼';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+
+            40% {
+                transform: translateX(-50%) translateY(-5px);
+            }
+
+            60% {
+                transform: translateX(-50%) translateY(-3px);
+            }
+        }
+
+        .rating-legend {
+            text-align: center;
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 0.85rem;
+            margin-top: 15px;
+            font-weight: 500;
+        }
+
+        /* Textarea Area */
+        .textarea-wrapper {
+            position: relative;
+            margin-bottom: 35px;
+        }
+
+        textarea {
+            width: 100%;
+            padding: 20px;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            resize: none;
+            font-family: inherit;
+            font-size: 1rem;
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s;
+            background: #f8fafc;
+        }
+
+        textarea:focus {
+            border-color: #3b82f6;
+            background: #fff;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.1);
+        }
+
+        .char-count {
+            position: absolute;
+            bottom: 15px;
+            right: 20px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* Symptoms Area */
+        .symptoms-selector {
+            border: 2px dashed #cbd5e1;
+            border-radius: 18px;
+            padding: 25px;
+            text-align: center;
+            cursor: pointer;
+            color: #3b82f6;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            transition: all 0.3s;
+            margin-bottom: 40px;
+            background: #fff;
+        }
+
+        .symptoms-selector:hover {
+            border-color: #3b82f6;
+            background: #f0f7ff;
+            transform: translateY(-2px);
+        }
+
+        .selected-symptoms {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .symptom-tag {
+            background: #eff6ff;
+            color: #3b82f6;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: fadeIn 0.3s ease-out;
+            border: 1px solid #dbeafe;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(5px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .symptom-tag i {
+            cursor: pointer;
+            font-size: 0.8rem;
+            opacity: 0.7;
+            transition: opacity 0.2s;
+        }
+
+        .symptom-tag i:hover {
+            opacity: 1;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            border-radius: 35px;
+            background: var(--btn-grad);
+            color: #fff;
+            border: none;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+            transition: all 0.3s;
+            margin-bottom: 30px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(59, 130, 246, 0.4);
+        }
+
+        .submit-btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Modal Styles */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.85);
+            /* Darker solid-ish color without blur */
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .symptoms-modal {
+            background: #fff;
+            border-radius: 30px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            animation: modalSlide 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalSlide {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            padding: 25px 30px;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .modal-body {
+            padding: 25px 30px;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .symptoms-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .symptom-item {
+            padding: 12px 15px;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8fafc;
+            color: var(--text-muted);
+        }
+
+        .symptom-item i {
+            font-size: 0.8rem;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+
+        .symptom-item.selected {
+            background: #eff6ff;
+            border-color: #3b82f6;
+            color: #3b82f6;
+        }
+
+        .symptom-item.selected i {
+            opacity: 1;
+        }
+
+        .modal-footer {
+            padding: 20px 30px 30px;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .done-btn {
+            width: 100%;
+            padding: 15px;
+            background: var(--btn-grad);
+            color: #fff;
+            border: none;
+            border-radius: 18px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 480px) {
+            .rating-item {
+                font-size: 1.8rem;
+            }
+
+            .header-section h1 {
+                font-size: 1.7rem;
+            }
+
+            .symptoms-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="checkin-container">
+        <div class="header-section">
+            <div class="header-top">
+                <a href="index.html" title="Back to Dashboard"><i class="fa-solid fa-arrow-left"></i></a>
+                <a href="index.html" title="Go Home"><i class="fa-solid fa-house"
+                        style="font-size: 1.2rem; opacity: 0.9; cursor: pointer; color: white;"></i></a>
+                <i class="fa-regular fa-circle-question" title="Help"></i>
+            </div>
+            <h1>Glad things are okay.</h1>
+            <p>Now let's rate your anxiety:</p>
+
+            <div class="rating-horizontal">
+                <div class="rating-item" onclick="selectAnxiety(0)">0</div>
+                <div class="rating-item" onclick="selectAnxiety(1)">1</div>
+                <div class="rating-item" onclick="selectAnxiety(2)">2</div>
+                <div class="rating-item" onclick="selectAnxiety(3)">3</div>
+                <div class="rating-item" onclick="selectAnxiety(4)">4</div>
+                <div class="rating-item" onclick="selectAnxiety(5)">5</div>
+                <div class="rating-item" onclick="selectAnxiety(6)">6</div>
+                <div class="rating-item" onclick="selectAnxiety(7)">7</div>
+                <div class="rating-item" onclick="selectAnxiety(8)">8</div>
+                <div class="rating-item" onclick="selectAnxiety(9)">9</div>
+                <div class="rating-item" onclick="selectAnxiety(10)">10</div>
+            </div>
+            <div class="rating-legend">0 = no anxiety, 10 = extremely anxious</div>
+        </div>
+
+        <div class="content-section">
+            <h2 class="section-title">What's going on?</h2>
+            <p class="section-subtitle">Describe what's going on in your life right now and/or what's on your mind.</p>
+            <div class="textarea-wrapper">
+                <textarea id="journalEntry" rows="4" maxlength="400"
+                    placeholder="e.g. I have so much to do right now. I'm worried I won't be able to get it all done."
+                    oninput="updateCharCount(this)"></textarea>
+                <div class="char-count" id="charCount">0/400</div>
+            </div>
+
+            <div class="advanced-ratings" style="margin-bottom: 30px; display: grid; gap: 20px;">
+                <div class="rating-box">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <label style="font-weight: 600; color: #475569;">Energy level</label>
+                        <span id="energyVal" style="color: #3b82f6; font-weight: 700;">5</span>
+                    </div>
+                    <input type="range" id="energySlider" min="0" max="10" value="5"
+                        style="width: 100%; cursor: pointer;"
+                        oninput="document.getElementById('energyVal').innerText = this.value">
+                </div>
+                <div class="rating-box">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <label style="font-weight: 600; color: #475569;">Motivation</label>
+                        <span id="motivationVal" style="color: #3b82f6; font-weight: 700;">5</span>
+                    </div>
+                    <input type="range" id="motivationSlider" min="0" max="10" value="5"
+                        style="width: 100%; cursor: pointer;"
+                        oninput="document.getElementById('motivationVal').innerText = this.value">
+                </div>
+            </div>
+
+            <h2 class="section-title">Experiencing any signs of anxiety?</h2>
+            <p class="section-subtitle">Click 'Add Symptom' to add from checklist.</p>
+
+            <div id="selectedSymptomsList" class="selected-symptoms"></div>
+
+            <div class="symptoms-selector" onclick="toggleSymptomsModal()">
+                <i class="fa-solid fa-plus"></i> Add Symptoms
+            </div>
+
+            <button class="submit-btn" id="submitBtn" onclick="submitEnhancedCheckin()">
+                Submit <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Symptoms Modal -->
+    <div class="modal-overlay" id="symptomsModal">
+        <div class="symptoms-modal">
+            <div class="modal-header">
+                <h2>Select Symptoms</h2>
+                <i class="fa-solid fa-xmark" onclick="toggleSymptomsModal()"
+                    style="cursor: pointer; font-size: 1.2rem; color: var(--text-muted);"></i>
+            </div>
+            <div class="modal-body">
+                <div class="symptoms-grid" id="symptomsGrid">
+                    <!-- Symptoms injected by JS -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="done-btn" onclick="toggleSymptomsModal()">Done</button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { dbOps } from './firebase-manager.js';
+
+        let selectedAnxiety = 0;
+        let selectedSymptoms = new Set();
+
+        const symptomList = [
+            "Racing heart", "Rapid breathing", "Chest tightness", "Sweating",
+            "Dry mouth", "Nausea", "Dizzy or lightheaded", "Trouble concentrating",
+            "Muscle tension", "Trouble sleeping", "Racing thoughts", "Worries",
+            "Restlessness", "Irritability", "Fatigue", "Panic", "Shaking", "Hot flashes",
+            "Procrastination", "Avoidance", "Fidgeting", "Nervous habits"
+        ];
+
+        window.onload = () => {
+            selectAnxiety(0);
+            renderSymptoms();
+        };
+
+        window.selectAnxiety = (val) => {
+            selectedAnxiety = val;
+            document.querySelectorAll('.rating-item').forEach((item, index) => {
+                if (index === val) item.classList.add('selected');
+                else item.classList.remove('selected');
+            });
+        };
+
+        window.updateCharCount = (el) => {
+            document.getElementById('charCount').innerText = `${el.value.length}/400`;
+        };
+
+        window.toggleSymptomsModal = () => {
+            document.getElementById('symptomsModal').classList.toggle('active');
+        };
+
+        window.toggleSymptom = (s) => {
+            if (selectedSymptoms.has(s)) {
+                selectedSymptoms.delete(s);
+            } else {
+                selectedSymptoms.add(s);
+            }
+            renderSymptoms();
+            renderSelectedSymptoms();
+        };
+
+        window.renderSymptoms = () => {
+            const grid = document.getElementById('symptomsGrid');
+            grid.innerHTML = symptomList.map(s => `
+                <div class="symptom-item ${selectedSymptoms.has(s) ? 'selected' : ''}" onclick="toggleSymptom('${s}')">
+                    <i class="fa-solid fa-check"></i> ${s}
+                </div>
+            `).join('');
+        };
+
+        window.renderSelectedSymptoms = () => {
+            const list = document.getElementById('selectedSymptomsList');
+            list.innerHTML = Array.from(selectedSymptoms).map(s => `
+                <div class="symptom-tag">
+                    ${s} <i class="fa-solid fa-xmark" onclick="toggleSymptom('${s}')"></i>
+                </div>
+            `).join('');
+        };
+
+        window.submitEnhancedCheckin = async () => {
+            const journal = document.getElementById('journalEntry').value;
+            const btn = document.getElementById('submitBtn');
+
+            btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Saving...';
+            btn.disabled = true;
+
+            const entry = {
+                id: Date.now(),
+                date: new Date().toLocaleString(),
+                timestamp: Date.now(),
+                stress: selectedAnxiety, // Anxiety remapped to stress for consistency
+                energy: document.getElementById('energySlider').value,
+                motivation: document.getElementById('motivationSlider').value,
+                symptoms: Array.from(selectedSymptoms),
+                journal: journal,
+                moodText: getMoodTextFromAnxiety(selectedAnxiety),
+                moodIcon: getMoodIconFromAnxiety(selectedAnxiety)
+            };
+
+            try {
+                // Save to Firebase
+                const userId = dbOps.getUid();
+                await dbOps.add(`users/${userId}/history`, entry);
+
+                // Update profile last checkin
+                const profile = await dbOps.getProfile() || {};
+                profile.lastCheckin = new Date().toDateString();
+                await dbOps.saveProfile(profile);
+
+                btn.innerHTML = 'Check-in Saved! ✨';
+                btn.style.background = '#48BB78';
+
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+            } catch (error) {
+                console.error("Check-in Error:", error);
+                btn.innerHTML = 'Error Saving';
+                btn.disabled = false;
+            }
+        };
+
+        function getMoodTextFromAnxiety(val) {
+            if (val <= 1) return "Excellent";
+            if (val <= 3) return "Good";
+            if (val <= 5) return "Neutral";
+            if (val <= 8) return "Low";
+            return "Bad";
+        }
+
+        function getMoodIconFromAnxiety(val) {
+            if (val <= 1) return "fa-solid fa-face-laugh-beam";
+            if (val <= 3) return "fa-solid fa-face-smile";
+            if (val <= 5) return "fa-solid fa-face-meh";
+            if (val <= 8) return "fa-solid fa-face-frown";
+            return "fa-solid fa-face-sad-tear";
+        }
+
+        // Expose to window for onclick
+        window.selectAnxiety = selectAnxiety;
+        window.updateCharCount = updateCharCount;
+        window.toggleSymptomsModal = toggleSymptomsModal;
+        window.toggleSymptom = toggleSymptom;
+        window.submitEnhancedCheckin = submitEnhancedCheckin;
+
+    </script>
+</body>
+
+</html>

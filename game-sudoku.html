@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zen Sudoku - Mindcare Games</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="ai-styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .game-container {
+            max-width: 500px;
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .sudoku-grid {
+            display: grid;
+            grid-template-columns: repeat(9, 1fr);
+            gap: 1px;
+            background: #d1d5db;
+            border: 3px solid var(--periwinkle);
+            margin: 20px auto;
+            width: 360px;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cell {
+            width: 40px;
+            height: 40px;
+            background: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            outline: none;
+            border: none;
+            text-align: center;
+            font-family: inherit;
+        }
+
+        .cell:nth-child(3n) {
+            border-right: 2px solid var(--periwinkle);
+        }
+
+        .cell:nth-child(9n) {
+            border-right: none;
+        }
+
+        .cell:nth-child(n+19):nth-child(-n+27),
+        .cell:nth-child(n+46):nth-child(-n+54) {
+            border-bottom: 2px solid var(--periwinkle);
+        }
+
+        .cell.fixed {
+            background: #f3f4f6;
+            color: var(--slate);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        .cell:focus {
+            background: var(--pale-lavender);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 style="color: white;">Zen Sudoku</h1>
+                    <p class="subtext">Relax with light logic. Fill the empty cells.</p>
+                </div>
+            </header>
+
+            <div class="game-container">
+                <a href="games.html" class="back-link" style="display: none;"><i class="fa-solid fa-arrow-left"></i>
+                    Back to Games</a>
+                <div class="sudoku-grid" id="grid"></div>
+
+                <div style="margin-top: 30px;">
+                    <button class="submit-btn" onclick="checkSolution()">Validate Board</button>
+                    <button class="submit-btn"
+                        style="background: var(--cool-gray); color: var(--slate); margin-left: 10px;"
+                        onclick="initBoard()">New Board</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- AI Floating Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Open AI Assistant">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <!-- AI Chat Widget -->
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script src="widget.js"></script>
+
+    <script>
+        const gridElement = document.getElementById('grid');
+        let solution = [];
+
+        function initBoard() {
+            gridElement.innerHTML = '';
+            // Simplified puzzle generator (one static pattern rotated/shuffled)
+            const template = [
+                5, 3, 4, 6, 7, 8, 9, 1, 2,
+                6, 7, 2, 1, 9, 5, 3, 4, 8,
+                1, 9, 8, 3, 4, 2, 5, 6, 7,
+                8, 5, 9, 7, 6, 1, 4, 2, 3,
+                4, 2, 6, 8, 5, 3, 7, 9, 1,
+                7, 1, 3, 9, 2, 4, 8, 5, 6,
+                9, 6, 1, 5, 3, 7, 2, 8, 4,
+                2, 8, 7, 4, 1, 9, 6, 3, 5,
+                3, 4, 5, 2, 8, 6, 1, 7, 9
+            ];
+            solution = [...template];
+
+            for (let i = 0; i < 81; i++) {
+                const cell = document.createElement('input');
+                cell.type = 'text';
+                cell.className = 'cell';
+                cell.maxLength = 1;
+
+                if (Math.random() > 0.4) {
+                    cell.value = template[i];
+                    cell.readOnly = true;
+                    cell.classList.add('fixed');
+                } else {
+                    cell.addEventListener('input', (e) => {
+                        if (!/[1-9]/.test(e.data)) e.target.value = '';
+                    });
+                }
+                gridElement.appendChild(cell);
+            }
+        }
+
+        function checkSolution() {
+            const cells = Array.from(gridElement.children);
+            let correct = true;
+            cells.forEach((cell, i) => {
+                if (cell.value != solution[i]) correct = false;
+            });
+            if (correct) alert("Wonderful! The puzzle is harmonious.");
+            else alert("There seeems to be a small misalignment. Keep trying.");
+        }
+
+        initBoard();
+    </script>
+</body>
+
+</html>

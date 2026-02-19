@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check-In History - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 data-i18n="history_title">Check-In History</h1>
+                    <p class="subtext">Review your past reflections and mood patterns.</p>
+                </div>
+            </header>
+
+            <div class="history-container">
+                <div class="card history-card full-history">
+                    <div class="history-header">
+                        <h3 data-i18n="full_checkin_history">Detailed History Log</h3>
+                        <div class="history-filters">
+                            <input type="text" id="historySearch" placeholder="Search entries..."
+                                onkeyup="filterHistory()">
+                        </div>
+                    </div>
+                    <ul class="activity-list detailed" id="detailedActivityList">
+                        <!-- History loaded here -->
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toggle Button for Floating AI -->
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+    <script type="module">
+        import { dbOps } from './firebase-manager.js';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDetailedHistory();
+        });
+
+        async function loadDetailedHistory() {
+            const activityList = document.getElementById('detailedActivityList');
+            if (!activityList) return;
+
+            const history = await dbOps.getHistory();
+
+            if (history.length === 0) {
+                activityList.innerHTML = '<div class="empty-state"><i class="fa-solid fa-calendar-day"></i><p>No entries yet. Complete your first check-in!</p></div>';
+                return;
+            }
+
+            renderHistoryItems(history);
+        }
+
+        function renderHistoryItems(items) {
+            const activityList = document.getElementById('detailedActivityList');
+            activityList.innerHTML = '';
+            items.forEach(entry => {
+                const li = document.createElement('li');
+                li.className = 'history-item-card';
+                li.innerHTML = `
+                    <div class="history-item-main">
+                        <div class="activity-icon"><i class="${entry.moodIcon}"></i></div>
+                        <div class="activity-details">
+                            <div class="history-item-header">
+                                <strong>${entry.moodText.charAt(0).toUpperCase() + entry.moodText.slice(1)}</strong>
+                                <span class="history-date">${entry.date}</span>
+                            </div>
+                            <div class="history-stats">
+                                <span><i class="fa-solid fa-wind"></i> Stress: ${entry.stress}/10</span>
+                                <span><i class="fa-solid fa-bed"></i> Sleep: ${entry.sleep}/10</span>
+                                <span><i class="fa-solid fa-bolt"></i> Energy: ${entry.energy}/10</span>
+                            </div>
+                            ${entry.journal ? `<p class="history-journal-entry">"${entry.journal}"</p>` : ''}
+                        </div>
+                    </div>
+                `;
+                activityList.appendChild(li);
+            });
+        }
+
+        async function filterHistory() {
+            const query = document.getElementById('historySearch').value.toLowerCase();
+            const history = await dbOps.getHistory();
+            const filtered = history.filter(entry =>
+                entry.moodText.toLowerCase().includes(query) ||
+                (entry.journal && entry.journal.toLowerCase().includes(query)) ||
+                entry.date.toLowerCase().includes(query)
+            );
+            renderHistoryItems(filtered);
+        }
+
+        // Expose to window for search input
+        window.filterHistory = filterHistory;
+    </script>
+</body>
+
+</html>

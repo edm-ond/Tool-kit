@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li class="active" data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 data-i18n="settings_title">Settings</h1>
+                    <p class="subtext">Personalize your Serenity experience.</p>
+                </div>
+            </header>
+
+            <div class="settings-container">
+                <!-- Profile Settings -->
+                <div class="card settings-card">
+                    <h3 data-i18n="profile_settings">Profile Settings</h3>
+                    <div class="cool-input-container">
+                        <input type="text" id="displayName" class="cool-input" placeholder=" " required>
+                        <label for="displayName" class="cool-input-label" data-i18n="display_name">Display Name</label>
+                    </div>
+                    <button class="submit-btn" style="margin-top: 25px;" onclick="saveDisplayName()"
+                        data-i18n="save_changes">Save
+                        Changes</button>
+                </div>
+
+                <!-- AI Preferences -->
+                <div class="card settings-card modern-settings">
+                    <div class="settings-card-header">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                        <h3 data-i18n="ai_settings">AI Preferences</h3>
+                    </div>
+                    <div class="settings-item modern-item">
+                        <div class="item-info">
+                            <label for="aiPersonaSelect" data-i18n="ai_persona">Assistant Persona</label>
+                            <span class="item-description">Choose how the AI interacts with you.</span>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="aiPersonaSelect" onchange="saveAiPersona(this.value)">
+                                <option value="supportive" data-i18n="persona_supportive">Supportive & Empathetic
+                                </option>
+                                <option value="professional" data-i18n="persona_professional">Professional & Objective
+                                </option>
+                                <option value="cheerful" data-i18n="persona_cheerful">Cheerful & Energetic</option>
+                                <option value="minimal" data-i18n="persona_minimal">Minimalist & Direct</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Language Selection -->
+                <div class="card settings-card modern-settings">
+                    <div class="settings-card-header">
+                        <i class="fa-solid fa-language"></i>
+                        <h3 data-i18n="language_settings">Language & Localization</h3>
+                    </div>
+                    <div class="settings-item modern-item">
+                        <div class="item-info">
+                            <label for="languageSelect" data-i18n="app_language">App Language</label>
+                            <span class="item-description">Set your preferred interface language.</span>
+                        </div>
+                        <div class="select-wrapper">
+                            <select id="languageSelect" onchange="changeLanguage(this.value)">
+                                <option value="en">English (default)</option>
+                                <option value="sw">Kiswahili</option>
+                            </select>
+                            <i class="fa-solid fa-chevron-down select-arrow"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- App Info -->
+                <div class="card settings-card">
+                    <h3 data-i18n="about_serenity">About Mindcare</h3>
+                    <p style="opacity: 0.8; font-size: 0.9rem; margin-bottom: 20px;">Mindcare is an AI-powered mental
+                        health companion
+                        designed for university students. v1.1.0</p>
+                    <div class="settings-links">
+                        <a href="policies.html#privacy" class="settings-link-item">
+                            <i class="fa-solid fa-user-shield"></i>
+                            <span data-i18n="privacy_policy">Privacy Policy</span>
+                            <i class="fa-solid fa-chevron-right" style="margin-left: auto; font-size: 0.8rem;"></i>
+                        </a>
+                        <a href="policies.html#terms" class="settings-link-item">
+                            <i class="fa-solid fa-file-contract"></i>
+                            <span data-i18n="terms_of_service">Terms of Service</span>
+                            <i class="fa-solid fa-chevron-right" style="margin-left: auto; font-size: 0.8rem;"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        // Load initial values - with a small delay to allow Firebase init
+        async function loadProfileValues() {
+            // Wait for script.js to initialize window.appProfile
+            let attempts = 0;
+            while (!window.appProfile && attempts < 10) {
+                await new Promise(r => setTimeout(r, 200));
+                attempts++;
+            }
+
+            if (window.appProfile) {
+                const name = window.appProfile.userName;
+                if (name && document.getElementById('displayName')) {
+                    document.getElementById('displayName').value = name;
+                }
+
+                if (typeof loadAiPersona === 'function') loadAiPersona();
+
+                const lang = window.appProfile.lang || 'en';
+                const langSelect = document.getElementById('languageSelect');
+                if (langSelect) langSelect.value = lang;
+
+                // Set initial persona select value if helper exists
+                const personaSelect = document.getElementById('aiPersonaSelect');
+                if (personaSelect && window.appProfile.aiPersona) {
+                    personaSelect.value = window.appProfile.aiPersona;
+                }
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadProfileValues);
+
+        async function changeLanguage(lang) {
+            if (window.changeLanguage) {
+                await window.changeLanguage(lang);
+            }
+        }
+    </script>
+</body>
+
+</html>

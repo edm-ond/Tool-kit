@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Games Hub - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .games-hero {
+            background: linear-gradient(135deg, var(--lavender) 0%, var(--sky-blue) 100%);
+            padding: 50px;
+            border-radius: 32px;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+            box-shadow: 0 10px 40px rgba(143, 132, 216, 0.15);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .games-hero h1 {
+            color: white !important;
+            margin: 0 0 10px 0;
+            font-size: 2.5rem;
+        }
+
+        .games-hero p {
+            color: rgba(255, 255, 255, 0.9) !important;
+            margin: 0;
+            font-size: 1.1rem;
+        }
+
+        .hero-text h1 {
+            font-size: 2.2rem;
+            color: var(--slate);
+            margin-bottom: 10px;
+        }
+
+        .hero-text p {
+            color: var(--slate);
+            opacity: 0.8;
+            font-size: 1.1rem;
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .game-card {
+            background: var(--white);
+            border-radius: 24px;
+            padding: 25px;
+            text-align: center;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 1px solid transparent;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .game-card:hover {
+            /* transform: translateY(-8px); Removed */
+            box-shadow: var(--hover-shadow);
+            border-color: var(--lavender);
+        }
+
+        .game-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            margin: 0 auto 20px;
+            transition: transform 0.3s;
+        }
+
+
+
+        .game-card h3 {
+            font-size: 1.25rem;
+            color: var(--slate);
+            margin-bottom: 12px;
+        }
+
+        .game-card p {
+            font-size: 0.9rem;
+            color: var(--slate);
+            opacity: 0.7;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .play-btn {
+            background: var(--pale-lavender);
+            color: var(--periwinkle);
+            padding: 10px 20px;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .game-card:hover .play-btn {
+            background: var(--periwinkle);
+            color: white;
+        }
+
+        .game-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 0.75rem;
+            background: #E8EAF6;
+            /* Solid light lavender */
+            color: var(--periwinkle);
+            padding: 4px 10px;
+            border-radius: 50px;
+            font-weight: 500;
+        }
+
+        /* Game specific colors */
+        .color-chess {
+            background: #f0f2f5;
+            color: #4a5568;
+        }
+
+        .color-memory {
+            background: #EBF8FF;
+            color: #4299E1;
+        }
+
+        .color-flow {
+            background: #EAF9F1;
+            color: #48BB78;
+        }
+
+        .color-maze {
+            background: #FFF5F5;
+            color: #F56565;
+        }
+
+        .color-color {
+            background: #F3E5F5;
+            color: #9C27B0;
+        }
+
+        .color-sound {
+            background: #FFF9C4;
+            color: #FBC02D;
+        }
+
+        .color-pattern {
+            background: #E1F5FE;
+            color: #0288D1;
+        }
+
+        .color-sudoku {
+            background: #EFEBE9;
+            color: #5D4037;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar (Updated via command) -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li class="active" data-i18n="games">
+                        <a href="games.html"><i class="fa-solid fa-gamepad"></i> <span>Games</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header bg-lake-path">
+                <div class="greeting-container">
+                    <h1 data-i18n="games_title">Mindful Games</h1>
+                    <p class="subtext">Engaging activities to Sharpen your mind and reduce stress.</p>
+                </div>
+            </header>
+
+            <div class="games-container">
+                <div class="games-hero">
+                    <div class="hero-icon" style="font-size: 4rem; color: var(--periwinkle);">
+                        <i class="fa-solid fa-chess-knight"></i>
+                    </div>
+                    <div class="hero-text">
+                        <h1>Ready for a Challenge?</h1>
+                        <p>Dive into our curated collection of games designed for both relaxation and mental
+                            stimulation.</p>
+                    </div>
+                </div>
+
+                <div class="games-grid">
+                    <!-- Game 1: Chess -->
+                    <div class="card game-card" onclick="window.location.href='game-chess.html'">
+                        <span class="game-tag">Strategy</span>
+                        <div class="game-icon color-chess"><i class="fa-solid fa-chess"></i></div>
+                        <div>
+                            <h3>Chess</h3>
+                            <p>The classic game of strategy. Perfect for deep focus and mental agility.</p>
+                        </div>
+                        <a href="game-chess.html" class="play-btn">Play Chess</a>
+                    </div>
+
+                    <!-- Game 2: Memory Match -->
+                    <div class="card game-card" onclick="window.location.href='game-memory.html'">
+                        <span class="game-tag">Cognitive</span>
+                        <div class="game-icon color-memory"><i class="fa-solid fa-brain"></i></div>
+                        <div>
+                            <h3>Memory Match</h3>
+                            <p>Test your recall skills with this calming card matching game.</p>
+                        </div>
+                        <a href="game-memory.html" class="play-btn">Play Now</a>
+                    </div>
+
+                    <!-- Game 3: Zen Flow -->
+                    <div class="card game-card" onclick="window.location.href='game-zenflow.html'">
+                        <span class="game-tag">Relaxing</span>
+                        <div class="game-icon color-flow"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <h3>Zen Flow</h3>
+                            <p>Interactive particle art to help you breathe and find your center.</p>
+                        </div>
+                        <a href="game-zenflow.html" class="play-btn">Relax Now</a>
+                    </div>
+
+                    <!-- Game 4: Mindful Maze -->
+                    <div class="card game-card" onclick="window.location.href='game-maze.html'">
+                        <span class="game-tag">Focus</span>
+                        <div class="game-icon color-maze"><i class="fa-solid fa-compass"></i></div>
+                        <div>
+                            <h3>Mindful Maze</h3>
+                            <p>Navigate through procedural paths. A test of patience and direction.</p>
+                        </div>
+                        <a href="game-maze.html" class="play-btn">Explore</a>
+                    </div>
+
+                    <!-- Game 5: Color Flow -->
+                    <div class="card game-card" onclick="window.location.href='game-colorflow.html'">
+                        <span class="game-tag">Logic</span>
+                        <div class="game-icon color-color"><i class="fa-solid fa-palette"></i></div>
+                        <div>
+                            <h3>Color Flow</h3>
+                            <p>Fill the board with harmony. A satisfying puzzle for color lovers.</p>
+                        </div>
+                        <a href="game-colorflow.html" class="play-btn">Start Puzzle</a>
+                    </div>
+
+                    <!-- Game 6: Sound Scape -->
+                    <div class="card game-card" onclick="window.location.href='game-soundscape.html'">
+                        <span class="game-tag">Audio</span>
+                        <div class="game-icon color-sound"><i class="fa-solid fa-music"></i></div>
+                        <div>
+                            <h3>Sound Scape</h3>
+                            <p>Create your own ambient mix of nature and calming melodies.</p>
+                        </div>
+                        <a href="game-soundscape.html" class="play-btn">Listen & Create</a>
+                    </div>
+
+                    <!-- Game 7: Pattern Mania -->
+                    <div class="card game-card" onclick="window.location.href='game-patterns.html'">
+                        <span class="game-tag">Reflex</span>
+                        <div class="game-icon color-pattern"><i class="fa-solid fa-shapes"></i></div>
+                        <div>
+                            <h3>Pattern Mania</h3>
+                            <p>Follow the sequence and test your pattern recognition speed.</p>
+                        </div>
+                        <a href="game-patterns.html" class="play-btn">Challenge Me</a>
+                    </div>
+
+                    <!-- Game 8: Zen Sudoku -->
+                    <div class="card game-card" onclick="window.location.href='game-sudoku.html'">
+                        <span class="game-tag">Math</span>
+                        <div class="game-icon color-sudoku"><i class="fa-solid fa-table-cells"></i></div>
+                        <div>
+                            <h3>Zen Sudoku</h3>
+                            <p>Relax with classic number puzzles. No pressure, just logic.</p>
+                        </div>
+                        <a href="game-sudoku.html" class="play-btn">Solve Now</a>
+                    </div>
+
+                    <!-- Game 9: Zen Pop -->
+                    <div class="card game-card" onclick="startZenPopInHub(this)">
+                        <span class="game-tag">Relaxing</span>
+                        <div class="game-icon" style="background: #FCE4EC; color: #F06292;"><i
+                                class="fa-solid fa-comment-dots"></i></div>
+                        <div>
+                            <h3>Zen Pop</h3>
+                            <p>Pop floating bubbles of calm to clear your mind and relax.</p>
+                        </div>
+                        <button class="play-btn">Pop Bubbles</button>
+                    </div>
+
+                    <!-- Game 10: Word Garden -->
+                    <div class="card game-card" onclick="alert('Garden growing soon! Stay mindful.')">
+                        <span class="game-tag">Words</span>
+                        <div class="game-icon" style="background: #F1F8E9; color: #689F38;"><i
+                                class="fa-solid fa-seedling"></i></div>
+                        <div>
+                            <h3>Word Garden</h3>
+                            <p>Grow your vocabulary and your garden with serene word puzzles.</p>
+                        </div>
+                        <button class="play-btn">Enter Garden</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            if (typeof applyLocalization === 'function') applyLocalization();
+        });
+    </script>
+    <!-- AI Settings Modal -->
+    <div class="modal" id="settingsModal"
+        style="display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 2000; align-items: center; justify-content: center;">
+        <div class="modal-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+                <h2 style="font-size: 1.5rem; font-weight: 600;">Settings</h2>
+                <button class="close-modal"
+                    style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            <div class="theme-toggle-container">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <i class="fas fa-moon"></i>
+                    <span style="font-weight: 500;">Dark Mode</span>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="themeToggle">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <p style="margin-top: 16px; font-size: 0.85rem; color: var(--text-secondary);">Manage your interface
+                preferences.</p>
+        </div>
+    </div>
+
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <div class="fab-container" style="position: relative; top: -20px; z-index: 1001;">
+            <div class="fab"
+                style="width: 65px; height: 65px; background: var(--header-grad); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-size: 1.8rem; box-shadow: 0 8px 15px rgba(143, 132, 216, 0.4); border: 5px solid white; transition: all 0.3s; cursor: pointer;">
+                <i class="fa-solid fa-face-smile"></i>
+            </div>
+        </div>
+
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources Hub - Mindcare</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+    <link rel="stylesheet" href="ai-styles.css">
+    <style>
+        .resources-hero {
+            background: #ffffff;
+            padding: 80px 40px;
+            border-radius: 32px;
+            text-align: center;
+            margin-bottom: 50px;
+            border: 1px solid rgba(143, 132, 216, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .resources-hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content h2 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--slate);
+            margin-bottom: 15px;
+            letter-spacing: -1px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-container-premium {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            position: relative;
+        }
+
+        .search-bar-modern {
+            background: #ffffff;
+            border: 2px solid #eee;
+            border-radius: 20px;
+            padding: 5px 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .search-bar-modern:focus-within {
+            transform: translateY(-2px) scale(1.02);
+            border-color: var(--periwinkle);
+            box-shadow: 0 15px 35px rgba(143, 132, 216, 0.2);
+            background: #fff;
+        }
+
+        .search-bar-modern i {
+            font-size: 1.4rem;
+            color: var(--periwinkle);
+        }
+
+        .search-bar-modern input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 15px 0;
+            font-size: 1.1rem;
+            font-family: inherit;
+            outline: none;
+            color: var(--slate);
+        }
+
+        .resource-categories {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .cat-btn {
+            background: #ffffff;
+            border: 1px solid rgba(143, 132, 216, 0.2);
+            padding: 12px 25px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cat-btn:hover {
+            background: #fff;
+            transform: translateY(-2px);
+            color: var(--periwinkle);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        .cat-btn.active {
+            background: var(--grad-lavender-sky);
+            color: #fff;
+            border: none;
+            box-shadow: 0 8px 20px rgba(143, 132, 216, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .resources-hero {
+                padding: 40px 20px;
+            }
+
+            .hero-content h2 {
+                font-size: 2.2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fa-solid fa-cloud"></i>
+                    <span>Mindcare</span>
+                </div>
+                <div class="sidebar-controls">
+                    <button class="menu-toggle" onclick="toggleMenu()" aria-label="Toggle Menu" title="Toggle Menu">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                    <button class="collapse-btn" onclick="toggleSidebar()" id="collapseBtn" aria-label="Toggle Sidebar"
+                        title="Toggle Sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li data-i18n="dashboard">
+                        <a href="index.html"><i class="fa-solid fa-house"></i> <span>Dashboard</span></a>
+                    </li>
+                    <li data-i18n="mission">
+                        <a href="mission.html"><i class="fa-solid fa-rocket"></i> <span>Mission</span></a>
+                    </li>
+                    <li data-i18n="tools">
+                        <a href="tools.html"><i class="fa-solid fa-toolbox"></i> <span>Tools</span></a>
+                    </li>
+                    <li data-i18n="comfort-zone">
+                        <a href="comfort-zone.html"><i class="fa-solid fa-mountain"></i> <span>Comfort Zone</span></a>
+                    </li>
+                    <li data-i18n="community">
+                        <a href="community.html"><i class="fa-solid fa-people-group"></i> <span>Community</span></a>
+                    </li>
+                    <li data-i18n="progress">
+                        <a href="goals.html"><i class="fa-solid fa-bullseye"></i> <span>Goals</span></a>
+                    </li>
+                    <li class="active" data-i18n="resources">
+                        <a href="resources.html"><i class="fa-solid fa-book-open-reader"></i> <span>Resources
+                                Hub</span></a>
+                    </li>
+                    <li class="emergency" data-i18n="emergency">
+                        <a href="emergency.html"><i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>Emergency</span></a>
+                    </li>
+                    <li data-i18n="settings">
+                        <a href="settings.html"><i class="fa-solid fa-gear"></i> <span>Settings</span></a>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header"
+                style="display: flex; align-items: center; justify-content: center; position: relative;">
+                <a href="index.html" class="home-btn" title="Back to Home"
+                    style="position: absolute; left: 30px; background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.3); color: white; width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; text-decoration: none; z-index: 10;">
+                    <i class="fa-solid fa-house"></i>
+                </a>
+                <div class="greeting-container">
+                    <h1 data-i18n="resources_title">Resources Hub</h1>
+                    <p class="subtext">Curated content to support your mental wellbeing journey.</p>
+                </div>
+            </header>
+
+            <div class="resources-container">
+                <!-- Resources Hero Search -->
+                <div class="resources-hero">
+                    <div class="hero-content">
+                        <h2>Explore Knowledge</h2>
+                        <p>Discover articles, videos, and professional insights to support your personal growth.</p>
+
+                        <div class="search-container-premium">
+                            <div class="search-bar-modern">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="resourceSearch"
+                                    placeholder="Search for topics like anxiety, sleep, meditation...">
+                            </div>
+                        </div>
+
+                        <div class="resource-categories">
+                            <button class="cat-btn active" data-category="all">
+                                <i class="fa-solid fa-border-all"></i> <span data-i18n="all">Everything</span>
+                            </button>
+                            <button class="cat-btn" data-category="article">
+                                <i class="fa-solid fa-file-lines"></i> <span data-i18n="articles">Articles</span>
+                            </button>
+                            <button class="cat-btn" data-category="book">
+                                <i class="fa-solid fa-book-open"></i> <span data-i18n="books">Books</span>
+                            </button>
+                            <button class="cat-btn" data-category="video">
+                                <i class="fa-brands fa-youtube"></i> <span data-i18n="videos">Videos</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="resources-grid">
+                    <!-- Resource 1: Article -->
+                    <div class="card resource-card article">
+                        <div class="resource-img"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Article</span>
+                            <h3>Managing Exam Stress</h3>
+                            <p>Practical tips to stay calm and focused during finals week.</p>
+                            <div class="resource-links">
+                                <a href="https://www.mentalhealth.org.uk/explore-mental-health/a-z-topics/exam-stress"
+                                    target="_blank" rel="noopener" class="res-btn">Read Article</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 2: Video -->
+                    <div class="card resource-card video">
+                        <div class="resource-img"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Video</span>
+                            <h3>Guided Breathing Flow</h3>
+                            <p>A 5-minute deep breathing exercise to reduce instant anxiety.</p>
+                            <div class="resource-links">
+                                <a href="https://www.youtube.com/watch?v=aNXKjGFUlMs" target="_blank" rel="noopener"
+                                    class="res-btn"><i class="fa-brands fa-youtube"></i> Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 3: Book -->
+                    <div class="card resource-card book">
+                        <div class="resource-img"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Book Recommendation</span>
+                            <h3>The Upward Spiral</h3>
+                            <p>Using neuroscience to reverse the course of depression, one small change at a time.</p>
+                            <div class="resource-links">
+                                <a href="https://www.amazon.com/Upward-Spiral-Neuroscience-Reverse-Depression/dp/1626251207"
+                                    target="_blank" rel="noopener" class="res-btn">View Book</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 4: Video -->
+                    <div class="card resource-card video">
+                        <div class="resource-img"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Video</span>
+                            <h3>Overcoming Overthinking</h3>
+                            <p>Understand why we overthink and how to break the cycle.</p>
+                            <div class="resource-links">
+                                <a href="https://www.youtube.com/watch?v=1K7K6RNoi6E" target="_blank" rel="noopener"
+                                    class="res-btn"><i class="fa-brands fa-youtube"></i> Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 5: Book -->
+                    <div class="card resource-card book">
+                        <div class="resource-img"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Book Recommendation</span>
+                            <h3>Atomic Habits</h3>
+                            <p>An easy & proven way to build good habits and break bad ones for mental clarity.</p>
+                            <div class="resource-links">
+                                <a href="https://jamesclear.com/atomic-habits" target="_blank" rel="noopener"
+                                    class="res-btn">Learn
+                                    More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 6: Article -->
+                    <div class="card resource-card article">
+                        <div class="resource-img"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Article</span>
+                            <h3>The Importance of Sleep</h3>
+                            <p>Why quality rest is the foundation of mental wellbeing.</p>
+                            <div class="resource-links">
+                                <a href="https://www.sleepfoundation.org/mental-health" target="_blank"
+                                    class="res-btn">Read More</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 7: Video -->
+                    <div class="card resource-card video">
+                        <div class="resource-img"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Video</span>
+                            <h3>Understanding Anxiety</h3>
+                            <p>A simple guide to what happens in your brain when you feel anxious.</p>
+                            <div class="resource-links">
+                                <a href="https://www.youtube.com/watch?v=zTuX_ShUrw0" target="_blank" class="res-btn"><i
+                                        class="fa-brands fa-youtube"></i> Watch Now</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 8: Article -->
+                    <div class="card resource-card article">
+                        <div class="resource-img"><i class="fa-solid fa-file-lines"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Article</span>
+                            <h3>Mindfulness for Beginners</h3>
+                            <p>Starting your meditation journey with simple daily steps.</p>
+                            <div class="resource-links">
+                                <a href="https://www.mindful.org/meditation/mindfulness-getting-started/"
+                                    target="_blank" class="res-btn">Read Article</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 9: Book -->
+                    <div class="card resource-card book">
+                        <div class="resource-img"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Book Recommendation</span>
+                            <h3>Man's Search for Meaning</h3>
+                            <p>Finding purpose in the most difficult of circumstances.</p>
+                            <div class="resource-links">
+                                <a href="https://www.amazon.com/Mans-Search-Meaning-Viktor-Frankl/dp/080701429X"
+                                    target="_blank" class="res-btn">View Book</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resource 10: Video -->
+                    <div class="card resource-card video">
+                        <div class="resource-img"><i class="fa-brands fa-youtube"></i></div>
+                        <div class="resource-body">
+                            <span class="badge">Video</span>
+                            <h3>The Power of Vulnerability</h3>
+                            <p>Brené Brown discusses why connection is why we're here.</p>
+                            <div class="resource-links">
+                                <a href="https://www.ted.com/talks/brene_brown_the_power_of_vulnerability"
+                                    target="_blank" class="res-btn"><i class="fa-brands fa-youtube"></i> Watch Ted
+                                    Talk</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Coping Cards Modal -->
+    <div id="copingModal" class="coping-modal">
+        <div class="coping-modal-content">
+            <div class="coping-modal-header">
+                <h2>Coping Cards</h2>
+                <button id="closeCoping" title="Close"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+
+            <div class="carousel-container" id="cardsCarousel">
+                <!-- Cards injected here -->
+            </div>
+
+            <div class="carousel-nav">
+                <button class="nav-arrow" id="prevCard" title="Previous"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="indicator" id="cardIndicator">
+                    <!-- Dots injected here -->
+                </div>
+                <button class="nav-arrow" id="nextCard" title="Next"><i class="fa-solid fa-chevron-right"></i></button>
+            </div>
+
+            <p style="font-size: 0.85rem; color: #94a3b8; margin-bottom: 15px; font-weight: 600;">CHOOSE CATEGORY</p>
+            <div class="category-list" id="categoryList">
+                <!-- Categories injected here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav class="bottom-nav">
+        <a href="index.html" class="nav-item">
+            <i class="fa-solid fa-house"></i>
+            <span>Home</span>
+        </a>
+        <a href="community.html" class="nav-item">
+            <i class="fa-solid fa-users"></i>
+            <span>Community</span>
+        </a>
+
+        <a href="goals.html" class="nav-item">
+            <i class="fa-solid fa-bullseye"></i>
+            <span>Goals</span>
+        </a>
+        <a href="tools.html" class="nav-item">
+            <i class="fa-solid fa-toolbox"></i>
+            <span>Tools</span>
+        </a>
+        <a href="comfort-zone.html" class="nav-item">
+            <i class="fa-solid fa-mountain"></i>
+            <span>Chill</span>
+        </a>
+    </nav>
+
+    <!-- Floating Coping Cards Trigger (Bullseye) -->
+    <button class="goal-fab" id="copingFab" title="Coping Cards" style="animation: pulse-fab 2s infinite;">
+        <i class="fa-solid fa-bullseye"></i>
+    </button>
+
+    <!-- AI Assist Widget -->
+    <div class="ai-widget">
+        <button class="ai-toggle" id="aiToggleBtn" onclick="toggleAI()" title="Chat with Sunnie">
+            <i class="fa-solid fa-face-smile-beam"></i>
+        </button>
+    </div>
+
+    <div id="aiChatWidget">
+        <div class="chat-header">
+            <h3><i class="fa-solid fa-face-smile-beam"></i> Sunnie</h3>
+            <button class="close-chat" onclick="toggleAI()" title="Close Chat">&times;</button>
+        </div>
+        <div class="chatbox" id="chatbox">
+            <!-- Messages will be injected here -->
+        </div>
+        <div class="chat-input-area">
+            <input type="text" id="chatInput" placeholder="Talk to Sunnie...">
+            <button id="sendButton" title="Send Message"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <script type="module" src="script.js"></script>
+    <script type="module" src="coping-logic.js"></script>
+    <script src="widget.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Basic category filtering mechanism
+            const catButtons = document.querySelectorAll('.cat-btn');
+            const resourceCards = document.querySelectorAll('.resource-card');
+
+            catButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    catButtons.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    const category = btn.dataset.category;
+
+                    resourceCards.forEach(card => {
+                        if (category === 'all' || card.classList.contains(category)) {
+                            card.style.display = 'block';
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
